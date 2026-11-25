@@ -313,6 +313,8 @@ text(s5, VX, 3.85, 5.9, 0.75, [
                                     "공중 최고점에서 수업 방법은 0 cm, 우리 방법은 영상처럼 +14 cm.", {})],
     [("+ ", {"bold": True}), ("compare_*.gif (영상과 3D 동기 재생), Unity용 CSV(참고 코드와 같은 형식)도 두 방법 모두 출력.", {})],
 ], size=9.5, space=3)
+text(s5, VX, 4.5, 5.9, 0.25, [[("Code  ", {"bold": True, "color": BLUE}),
+                                ("github.com/kisan2970/ai-ml-3d-motion-postprocessing", {})]], size=9.5, name="repo_link")
 box(s5, VX, 4.85, 5.9, 2.35, fill=TINT, name="conclusion_box")
 text(s5, VX + 0.2, 4.95, 5.5, 2.2, [
     [("결론", {"bold": True, "color": BLUE, "size": 12})],

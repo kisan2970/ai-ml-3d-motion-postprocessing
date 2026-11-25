@@ -5,6 +5,8 @@ BlazePose 3D 모션 데이터를 추출하고, 문제를 찾고, 수업에서 �
 
 ![jump rope comparison](figures/compare_mixkit_725.gif)
 
+보고서: [ppt/Assignment02_3D_motion_최재석.pptx](ppt/) · 수업 참고 코드는 저장소 루트의 `scripts/`, `utils/`에 있다.
+
 ## 실행
 
 ```bat
