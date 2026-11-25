@@ -1,0 +1,20 @@
+{
+  "raw_lowest_joint_cm": {
+    "mixkit_725": 84.47962403297424,
+    "dance_reel": 75.95585584640503
+  },
+  "jr_hip_range_raw_cm": 0.14620940783061087,
+  "jr_hip_range_video_cm": 20.659475394362627,
+  "dn_missing": [
+    57,
+    223,
+    224,
+    225,
+    226
+  ],
+  "dn_glitch_frames": 236,
+  "bone_cv_raw": {
+    "mixkit_725": 6.189528771675644,
+    "dance_reel": 19.787531179687594
+  }
+}

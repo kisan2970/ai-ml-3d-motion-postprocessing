@@ -1,0 +1,94 @@
+{
+  "mixkit_725": {
+    "fps": 24.0,
+    "frames_video": 337,
+    "frames_provided": 337,
+    "spike_values_replaced": 270,
+    "contact_frames_pct": 38.27893175074184,
+    "raw": {
+      "missing frames": 0,
+      "glitch frames (>10cm pop)": 8,
+      "jitter all joints (m/s^2)": 14.53188014799449,
+      "noise >8Hz all joints (mm)": 3.672634253995196,
+      "hip vertical noise >8Hz (mm)": 0.007765167001946498,
+      "bone length CV (%)": 6.189528771675644,
+      "lowest joint |height| median (cm)": 84.47962403297424,
+      "below floor >2cm (% frames)": 100.0,
+      "hip height range (cm)": 0.12290383101208135,
+      "airborne frames (lowest >3cm, %)": 0.0,
+      "clamped joint values": 0
+    },
+    "provided": {
+      "missing frames": 0,
+      "glitch frames (>10cm pop)": 8,
+      "jitter all joints (m/s^2)": 15.859365655144801,
+      "noise >8Hz all joints (mm)": 3.799096822481832,
+      "hip vertical noise >8Hz (mm)": 2.0627691509171133,
+      "bone length CV (%)": 6.189528771675644,
+      "lowest joint |height| median (cm)": 0.0,
+      "below floor >2cm (% frames)": 0.0,
+      "hip height range (cm)": 8.523725702310914,
+      "airborne frames (lowest >3cm, %)": 0.0,
+      "clamped joint values": 9
+    },
+    "ours": {
+      "missing frames": 0,
+      "glitch frames (>10cm pop)": 0,
+      "jitter all joints (m/s^2)": 8.440996487581264,
+      "noise >8Hz all joints (mm)": 0.002802598454590153,
+      "hip vertical noise >8Hz (mm)": 0.004557685900332305,
+      "bone length CV (%)": 0.82478775431371,
+      "lowest joint |height| median (cm)": 4.4425350012162745,
+      "below floor >2cm (% frames)": 0.0,
+      "hip height range (cm)": 22.216825526783335,
+      "airborne frames (lowest >3cm, %)": 57.27002967359051,
+      "clamped joint values": 0
+    }
+  },
+  "dance_reel": {
+    "fps": 23.976023976023978,
+    "frames_video": 490,
+    "frames_provided": 485,
+    "spike_values_replaced": 984,
+    "contact_frames_pct": 85.51020408163265,
+    "raw": {
+      "missing frames": 5,
+      "glitch frames (>10cm pop)": 233,
+      "jitter all joints (m/s^2)": 47.86676531992653,
+      "noise >8Hz all joints (mm)": 16.376016416576633,
+      "hip vertical noise >8Hz (mm)": 0.05823753405061877,
+      "bone length CV (%)": 19.787531179687594,
+      "lowest joint |height| median (cm)": 75.95585584640503,
+      "below floor >2cm (% frames)": 100.0,
+      "hip height range (cm)": 0.38236479042097926,
+      "airborne frames (lowest >3cm, %)": 0.0,
+      "clamped joint values": 0
+    },
+    "provided": {
+      "missing frames": 5,
+      "glitch frames (>10cm pop)": 236,
+      "jitter all joints (m/s^2)": 50.9605614704056,
+      "noise >8Hz all joints (mm)": 16.716139077236736,
+      "hip vertical noise >8Hz (mm)": 6.9525894102612495,
+      "bone length CV (%)": 19.801613306979725,
+      "lowest joint |height| median (cm)": 0.0,
+      "below floor >2cm (% frames)": 0.0,
+      "hip height range (cm)": 39.189240131527185,
+      "airborne frames (lowest >3cm, %)": 0.0,
+      "clamped joint values": 235
+    },
+    "ours": {
+      "missing frames": 0,
+      "glitch frames (>10cm pop)": 5,
+      "jitter all joints (m/s^2)": 13.572690473845485,
+      "noise >8Hz all joints (mm)": 0.004647879202988917,
+      "hip vertical noise >8Hz (mm)": 0.006379084709046288,
+      "bone length CV (%)": 5.392790461924084,
+      "lowest joint |height| median (cm)": 0.07948815045914492,
+      "below floor >2cm (% frames)": 0.40816326530612246,
+      "hip height range (cm)": 27.88076165729201,
+      "airborne frames (lowest >3cm, %)": 12.244897959183673,
+      "clamped joint values": 0
+    }
+  }
+}
