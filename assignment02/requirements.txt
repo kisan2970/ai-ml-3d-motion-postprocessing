@@ -1,0 +1,12 @@
+# Python 3.10 (conda env "ai_ml_pose")
+mediapipe==0.10.21
+numpy==1.26.4
+scipy==1.15.3
+pandas
+opencv-python==4.11.0.86
+matplotlib==3.10.9
+pillow
+imageio
+viser==1.1.1
+python-pptx==1.0.2
+# rendering the motion-capture videos (final_action/render/render_bvh.py) needs Blender 5.1 (not a pip package)

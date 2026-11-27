@@ -1,10 +1,12 @@
 """Fill the course template (Assignment_3D_motiondata.pptx) with the results. The template itself is not touched.
 python ppt/fill_template.py   ->  ppt/Assignment02_3D_motion_최재석.pptx
 Numbers are read from results/*.json so the slides always match the code output.
+The course template is not redistributed: copy it to ppt/template_src.pptx (or set TEMPLATE=path).
 """
 import json
 import os
 
+import cv2
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
@@ -15,13 +17,32 @@ from pptx.util import Inches, Pt
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 FIG = os.path.join(ROOT, "figures")
-SRC = os.path.join(HERE, "template_src.pptx")
+SRC = os.environ.get("TEMPLATE", os.path.join(HERE, "template_src.pptx"))
 OUT = os.path.join(HERE, "Assignment02_3D_motion_최재석.pptx")
+VID = os.path.join(os.path.dirname(ROOT), "data", "raw_videos")
 
 M = json.load(open(os.path.join(ROOT, "results", "metrics.json"), encoding="utf-8"))
 P = json.load(open(os.path.join(ROOT, "results", "problems.json"), encoding="utf-8"))
-A = json.load(open(os.path.join(ROOT, "results", "ablation.json"), encoding="utf-8"))
-JR, DN = M["mixkit_725"], M["dance_reel"]
+T = json.load(open(os.path.join(ROOT, "results", "tuning.json"), encoding="utf-8"))
+CW, BF = M["acro_cartwheel"], M["acro_backflip"]
+JR = M.get("mixkit_725")
+CH = T["chosen"]
+AB = {k: v["mean"] for k, v in T["ablation"].items()}
+
+
+def thumb(name, frac):
+    """Square still of the rendered video for the slide (videos are not stored in the repo)."""
+    out = os.path.join(HERE, f"thumb_{name}.jpg")
+    cap = cv2.VideoCapture(os.path.join(VID, f"{name}.mp4"))
+    if cap.isOpened():
+        n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+        cap.set(cv2.CAP_PROP_POS_FRAMES, int(n * frac))
+        ok, im = cap.read()
+        if ok:
+            h, w = im.shape[:2]
+            cv2.imwrite(out, im[:, (w - h) // 2:(w + h) // 2], [cv2.IMWRITE_JPEG_QUALITY, 90])
+    return out
+
 
 BLUE = RGBColor(0x00, 0x6C, 0xB8)
 TEAL = RGBColor(0x49, 0xA0, 0x9A)
@@ -114,6 +135,10 @@ f0 = lambda v: f"{v:.1f}" if 0 < v < 1 else f"{v:.0f}"   # keep small non-zero v
 
 prs = Presentation(SRC)
 s_title, s2, s3, s4, s5, s_end = prs.slides
+g = lambda v, s, k: M[v]["gt"][s][k]
+HIP, HIPU, LOW, POSE, BONE, ACC, BELOW = (
+    "hip height error (cm)", "hip height error, upside-down (cm)", "lowest joint height error (cm)",
+    "pose error MPJPE (cm)", "bone length error (cm)", "acceleration error (m/s^2)", "below floor >2cm (% frames)")
 
 # ============================================================== title
 text(s_title, 0.74, 4.45, 6, 0.4, ["최재석"], size=18, color=WHITE, name="author")
@@ -122,46 +147,52 @@ text(s_title, 0.74, 4.45, 6, 0.4, ["최재석"], size=18, color=WHITE, name="aut
 clear_body(s2, "Data Acquisition & Problem Identification")
 LX, LW = 0.5, 4.5
 heading(s2, LX, 1.38, LW, "01", "Data Acquisition")
-picture(s2, os.path.join(HERE, "thumb_mixkit_725.jpg"), LX, 1.8, h=1.45, name="thumb_jump")
-picture(s2, os.path.join(HERE, "thumb_dance_reel.jpg"), LX + 1.75, 1.8, h=1.45, name="thumb_dance")
-text(s2, LX, 3.3, 1.65, 0.4, [[("Jump rope", {"bold": True})], f"{JR['frames_video']} f · 24 fps"], size=9.5, space=0)
-text(s2, LX + 1.75, 3.3, 1.65, 0.4, [[("Contemporary dance", {"bold": True})], f"{DN['frames_video']} f · 24 fps"], size=9.5, space=0)
-text(s2, LX + 3.15, 1.8, 1.35, 1.9, [
+text(s2, LX, 1.75, LW, 0.45, [[("기말 주제(곡예 동작 인식)의 학습 영상", {"bold": True}),
+                              (" = 모션캡처(CMU)를 Blender로 렌더링 → 프레임마다 정답 3D가 있다", {})]],
+     size=9.5, space=0)
+picture(s2, thumb("acro_cartwheel", 0.56), LX, 2.25, h=1.25, name="thumb_cartwheel")
+picture(s2, thumb("acro_backflip", 0.64), LX + 1.35, 2.25, h=1.25, name="thumb_backflip")
+text(s2, LX, 3.53, 1.3, 0.4, [[("Cartwheel", {"bold": True})], f"{CW['frames_video']} f · 24 fps"], size=9, space=0)
+text(s2, LX + 1.35, 3.53, 1.3, 0.4, [[("Back flip", {"bold": True})], f"{BF['frames_video']} f · 24 fps"], size=9, space=0)
+text(s2, LX + 2.8, 2.25, 1.75, 1.7, [
     [("BlazePose", {"bold": True, "color": BLUE})],
-    "model_complexity 2",
-    "world 33×3 (m)",
-    [("+ 이미지 좌표", {"color": BLUE})],
-    [("+ visibility", {"color": BLUE})],
-    [("+ 검출 실패 프레임", {"color": BLUE})],
-], size=9.5, space=1)
-text(s2, LX, 3.85, LW, 0.5, ["참고 코드(p1_create_raw_keypoints.py)와 같은 설정으로 추출하고, 참고 코드가 버리는 "
-                             "정보(파랑)도 함께 저장했다 → s1_extract.py"], size=10, color=MUTED)
+    "참고 코드와 같은 설정",
+    [("+ 이미지 좌표·visibility", {"color": BLUE})],
+    [("+ 검출 실패 프레임 유지", {"color": BLUE})],
+    [("+ 180° 재검출", {"color": BLUE})],
+    [("+ 프레임별 정답 관절", {"color": BLUE})],
+], size=9, space=1)
+text(s2, LX, 4.0, LW, 0.45, [f"파라미터는 다른 클립 {len(T['dev'])}개(다른 피험자·동작·마네킹 색 = DEV)에서만 고르고, "
+                             "위 두 영상은 평가에만 썼다 → render/, s1_extract.py"], size=9, color=MUTED, space=0)
 
-heading(s2, LX, 4.5, LW, "02", "Problems found")
+heading(s2, LX, 4.55, LW, "02", "Problems found")
+pe = P["cartwheel_pose_err_cm"]
 lo = P["raw_lowest_joint_cm"]
 probs = [
-    ("① 바닥 기준 없음 (a)", f"골반이 원점 → 몸이 바닥 아래 {min(lo.values()):.0f}~{max(lo.values()):.0f} cm"),
-    ("② 점프가 사라짐 (b)", f"영상 골반 진폭 {P['jr_hip_range_video_cm']:.0f} cm ↔ raw {P['jr_hip_range_raw_cm']:.1f} cm"),
-    ("③ 시간축 결함 (c)", f"검출 실패 {len(P['dn_missing'])}프레임(참고 로더는 삭제), 튐 {DN['raw']['glitch frames (>10cm pop)']}프레임"),
-    ("④ 뼈 길이 변동 (d)", f"길이 CV 댄스 {P['bone_cv_raw']['dance_reel']:.1f} %, 줄넘기 {P['bone_cv_raw']['mixkit_725']:.1f} %"),
+    ("① 바닥 기준 없음 (c)", f"골반이 원점 → 몸이 바닥 아래 {min(lo.values()):.0f}~{max(lo.values()):.0f} cm. 백플립 실제 "
+                         f"골반 변화 {P['backflip_true_hip_range_cm']:.0f} cm ↔ raw {P['backflip_raw_hip_range_cm']:.1f} cm"),
+    ("② 뒤집히면 자세 붕괴 (a, b)", f"자세 오차: 바로 선 {pe['upright']:.0f} cm → 뒤집힘 {pe['upside_down']:.0f} cm"),
+    ("③ 검출 실패 (b)", f"옆돌기 {CW['missing']}, 백플립 {BF['missing']}프레임, 주로 뒤집힌 순간. 참고 로더는 이 프레임을 삭제"),
+    ("④ 뼈 길이 변동 (d)", f"길이 CV {P['bone_cv_raw']['acro_cartwheel']:.0f} %, 팔·정강이가 실제보다 짧다"),
 ]
-y = 4.9
+y = 4.93
 for t, d in probs:
-    text(s2, LX, y, LW + 0.2, 0.5, [[(t + "  ", {"bold": True, "color": RED}), (d, {})]], size=10, space=0)
+    text(s2, LX, y, LW + 0.25, 0.5, [[(t + "  ", {"bold": True, "color": RED}), (d, {})]], size=9.5, space=0)
     y += 0.5
 
-picture(s2, os.path.join(FIG, "fig2_problems.png"), 5.25, 1.4, w=7.6, name="fig_problems")
-box(s2, 5.25, 6.28, 7.6, 0.75, fill=TINT, name="takeaway")
-text(s2, 5.45, 6.36, 7.25, 0.6, [
+picture(s2, os.path.join(FIG, "fig2_problems.png"), 5.3, 1.38, w=7.55, name="fig_problems")
+box(s2, 5.3, 6.4, 7.55, 0.7, fill=TINT, name="takeaway")
+text(s2, 5.5, 6.47, 7.2, 0.58, [
     [("정리  ", {"bold": True, "color": BLUE}),
-     ("raw 데이터는 '어디가 바닥인지' 모르고(①②) 시간·형태가 흔들린다(③④). 수업 방법은 ①만 다루므로 "
-      "②~④를 위한 추가 후처리를 설계했다.", {})]], size=10.5, anchor=MSO_ANCHOR.MIDDLE)
-notes(s2, "줄넘기는 점프가, 댄스는 무릎 꿇기·빠른 회전이 있어서 수업 후처리의 가정(발 = 바닥, 매 프레임)을 시험하기 좋은 영상으로 골랐다.")
+     ("수업 방법은 '발 = 바닥'을 가정하는데, 곡예에서는 발이 위로 간다. ①은 오히려 나빠지고 ②~④는 그대로 "
+      "남는다 → 뒤집힘에 강한 후처리를 설계했다.", {})]], size=10, anchor=MSO_ANCHOR.MIDDLE)
+notes(s2, "기말 프로젝트는 '가상 캐릭터로 학습한 분류기가 실제 사람의 곡예를 알아보는가'. 학습 영상이 모션캡처 렌더링이라 "
+          "정답 3D가 있어서, 후처리를 '보기 좋아졌다'가 아니라 '정답에 몇 cm 가까워졌다'로 평가할 수 있다.")
 
 # ============================================================== slide 3: post-processing
 clear_body(s3, "Post-Processing")
 heading(s3, 0.5, 1.38, 4.6, "01", "Provided method")
-box(s3, 0.5, 1.78, 4.55, 1.95, fill=TINT2, name="provided_box")
+box(s3, 0.5, 1.78, 4.55, 2.0, fill=TINT2, name="provided_box")
 text(s3, 0.68, 1.88, 4.25, 0.9, [
     [("p1_2_post_processing.py", {"bold": True, "color": ORANGE})],
     [("foot_y = min(y[31], y[32])   ", {"font": "Consolas", "size": 9.5}), ("# 매 프레임 발끝", {"color": MUTED, "size": 9})],
@@ -169,71 +200,77 @@ text(s3, 0.68, 1.88, 4.25, 0.9, [
     [("y = max(y, 0)                ", {"font": "Consolas", "size": 9.5}), ("# 바닥 아래는 0으로", {"color": MUTED, "size": 9})],
 ], size=10, space=1)
 text(s3, 0.68, 2.86, 4.25, 0.95, [
-    [("효과  ", {"bold": True}), (f"바닥 아래 프레임 100 % → 0 %", {})],
+    [("효과  ", {"bold": True}), ("바닥 아래 프레임 100 % → 0 %", {})],
     [("한계  ", {"bold": True, "color": RED}),
-     ("점프도 바닥에 붙임 · 발끝만 기준이라 뒤꿈치가 눌림 · 발끝 노이즈가 몸 전체 상하 떨림이 됨 · ③④는 그대로", {})],
-], size=10, space=2)
+     ("뒤집히면 발이 가장 위 → 몸이 바닥 밑으로 내려가 clamp에 눌린다(골반 0 cm). 공중 구간도 0에 붙는다. ②~④는 그대로", {})],
+], size=9.5, space=2)
 
-heading(s3, 5.4, 1.38, 7.4, "02", "Ours (bonus): 5-step pipeline")
+heading(s3, 5.4, 1.38, 7.4, "02", "Ours (bonus): 6-step pipeline")
 steps = [
-    ("① Gap fill", "빈 5프레임을\ncubic spline\n보간"),
-    ("② Despike", "중앙값에서\n4·MAD 넘게 튀면\n지우고 보간"),
-    ("③ Bone length", "길이 = 중앙값\n방향은 유지\n(골반부터 FK)"),
-    ("④ Smoothing", "Butterworth 4 Hz\n앞뒤 양방향\n(지연 0)"),
-    ("⑤ Ground", "영상에서 잰\n지면 이격으로\n높이 배치"),
+    ("⓪ 180° pass", "놓친 프레임을\n뒤집어 재검출\n후 되돌림"),
+    ("① Gap fill", "PCHIP 보간\n(넘침 없음,\n양끝 외삽 없음)"),
+    ("② Despike", "중앙값에서\n4·MAD 넘으면\n지우고 보간"),
+    ("③ Bone length", "길이 = 중앙값\n방향 유지\n(골반부터 FK)"),
+    ("④ Smoothing", f"Butterworth\n{CH['cutoff']:g} Hz, 양방향\n(지연 0)"),
+    ("⑤ Ground", "영상에서 잰\n최저 관절의\n지면 이격"),
 ]
-x, w_, gap = 5.4, 1.33, 0.2
+x, w_, gap = 5.4, 1.08, 0.2
 for i, (t, d) in enumerate(steps):
-    b = box(s3, x, 1.78, w_, 1.2, fill=BLUE if i == 4 else TINT, name=f"step{i + 1}")
-    text(s3, x + 0.08, 1.85, w_ - 0.16, 1.15, [[(t, {"bold": True, "color": WHITE if i == 4 else BLUE, "size": 10.5})],
-                                               [(d, {"color": WHITE if i == 4 else TEXT, "size": 9})]], space=2)
-    if i < 4:
-        c = s3.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x + w_ + 0.02), Inches(2.4), Inches(x + w_ + gap - 0.02), Inches(2.4))
+    hi = i in (0, 5)
+    box(s3, x, 1.78, w_, 1.2, fill=BLUE if hi else TINT, name=f"step{i}")
+    text(s3, x + 0.07, 1.85, w_ - 0.12, 1.15, [[(t, {"bold": True, "color": WHITE if hi else BLUE, "size": 9.5})],
+                                               [(d, {"color": WHITE if hi else TEXT, "size": 8.5})]], space=2)
+    if i < len(steps) - 1:
+        c = s3.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x + w_ + 0.02), Inches(2.4),
+                                    Inches(x + w_ + gap - 0.02), Inches(2.4))
         c.line.color.rgb = MUTED
         c.line.width = Pt(1.25)
         c.line._get_or_add_ln().append(c.line._get_or_add_ln().makeelement(qn("a:tailEnd"), {"type": "triangle"}))
     x += w_ + gap
-text(s3, 5.4, 3.13, 7.45, 0.75, [
+text(s3, 5.4, 3.1, 7.45, 0.75, [
     [("⑤ 핵심  ", {"bold": True, "color": BLUE}),
-     ("수업 방법처럼 최저 관절을 기준으로 하되, 0에 붙이지 않고 영상에서 측정한 '최저 관절이 바닥에서 떠 있는 높이'에 둔다. "
-      "px→m 환산은 몸통 길이, 바닥선은 2초 이동 95 백분위로 추정. 발이 안 보이면(visibility < 0.5) 0으로 대체. clamp 없음.", {})]],
+     ("발이 아니라 '가장 낮은 관절'(손·머리 포함)을 기준으로 하고, 0에 붙이지 않고 영상에서 잰 이격 높이에 둔다. "
+      "px→m는 몸통 길이, 바닥선은 2초 이동 95 백분위. clamp 없음 → 뒤집혀도, 공중에 떠도 성립한다.", {})]],
      size=9.5, space=0)
 
-picture(s3, os.path.join(FIG, "fig3_smoothing.png"), 0.5, 4.05, w=7.75, name="fig_smoothing")
-heading(s3, 8.5, 4.05, 4.3, "03", "Why these choices")
-dn_abl = {r["stage"]: r for r in A["dance_reel"]}
-text(s3, 8.5, 4.47, 4.35, 2.8, [
-    [("필터 ", {"bold": True}),
-     ("같은 변형량에서 Butterworth가 jitter가 가장 낮다. One-Euro는 실시간용이라 1프레임 늦고, 같은 jitter에 변형이 약 2배 (a).", {})],
-    [("4 Hz ", {"bold": True}),
-     (f"jitter {A and dn_abl['+ despike']['jitter']:.0f} → {dn_abl['+ smooth']['jitter']:.1f} m/s², "
-      "사람 동작 대역(< 6 Hz)은 남긴다.", {})],
-    [("순서 ", {"bold": True}),
-     (f"뼈 고정을 스무딩 뒤에 하면 짧게 찌그러진 뼈의 방향 노이즈가 커진다: 튐 {dn_abl['+ smooth']['glitch']} → "
-      f"{dn_abl['(re-fix bones)']['glitch']}프레임 (b). 그래서 고정 → 스무딩 순서.", {})],
-    [("튐 제거 ", {"bold": True}),
-     (f"줄넘기 {JR['spike_values_replaced']}개, 댄스 {DN['spike_values_replaced']}개 좌표값을 교체.", {})],
-], size=10, space=5)
-notes(s3, "모든 단계는 motionlib.py, 실행은 s3_postprocess.py. 수업 방법은 참고 코드의 create_height_corrected_target()과 동일한 6줄을 그대로 사용.")
+picture(s3, os.path.join(FIG, "fig3_tuning.png"), 0.45, 4.0, w=7.9, name="fig_tuning")
+heading(s3, 8.55, 4.0, 4.3, "03", "Why these choices (DEV)")
+band = max(T["band99"][n] for n in T["dev"])
+abl = lambda k, mt: (AB[k][mt] / AB["all steps"][mt] - 1) * 100
+text(s3, 8.55, 4.4, 4.35, 2.95, [
+    [("차단 주파수  ", {"bold": True}),
+     (f"자세 오차는 거의 그대로이고 가속도 오차는 낮출수록 계속 준다 → 숫자만으로는 못 고른다. 정답 스펙트럼에서 "
+      f"실제 동작의 99 %가 {band:.1f} Hz 아래 → {CH['cutoff']:g} Hz (a).", {})],
+    [("게이트  ", {"bold": True}),
+     ("발 가림용 visibility 게이트는 곡예에서 실제 공중 구간까지 지운다 → 끔 (b). 치마로 발이 가려진 실제 댄스 영상에만 쓴다.",
+      {})],
+    [("단계별  ", {"bold": True}),
+     (f"빼면 스무딩 → 가속도 오차 +{abl('- smoothing', ACC):.0f} %, 뼈 고정 → 길이 오차 +{abl('- bone fix', BONE):.0f} %, "
+      f"180° → 뒤집힌 골반 오차 +{abl('- 180 deg pass', HIPU):.0f} % (c).", {})],
+    [("대가  ", {"bold": True, "color": RED}),
+     (f"대신 자세 오차는 뼈 고정 때문에 {AB['all steps'][POSE] - AB['- bone fix'][POSE]:.1f} cm, "
+      f"180° 재검출 때문에 {AB['all steps'][POSE] - AB['- 180 deg pass'][POSE]:.1f} cm 늘었다. 길이·높이를 얻고 자세를 조금 내준 것.", {})],
+], size=9, space=4)
+notes(s3, "모든 단계는 motionlib.py, 파라미터 선택은 s3_tune.py(DEV 4클립), 실행은 s4_postprocess.py. "
+          "수업 방법은 참고 코드의 create_height_corrected_target()과 같은 6줄을 그대로 쓴다.")
 
 # ============================================================== slide 4: quantitative results
 clear_body(s4, "Results & Evaluation")
-picture(s4, os.path.join(FIG, "fig4_results.png"), 0.45, 1.38, w=7.35, name="fig_results")
+picture(s4, os.path.join(FIG, "fig4_results.png"), 0.45, 1.4, w=7.4, name="fig_results")
 
 rows = [
-    ("Missing frames", "missing frames", f0),
-    ("Glitch frames (>10 cm pop)", "glitch frames (>10cm pop)", f0),
-    ("Jitter |acc| (m/s²)", "jitter all joints (m/s^2)", f1),
-    ("Bone length CV (%)", "bone length CV (%)", f1),
-    ("Frames below floor (%)", "below floor >2cm (% frames)", f0),
-    ("Values clamped to 0", "clamped joint values", f0),
-    ("Hip height range (cm)", "hip height range (cm)", f0),
-    ("Airborne frames (%)", "airborne frames (lowest >3cm, %)", f0),
+    ("Frames with a pose (%)", "frames used (%)", "{:.0f}"),
+    ("Hip height error (cm)", HIP, "{:.1f}"),
+    ("  … when upside-down", HIPU, "{:.1f}"),
+    ("Lowest joint height err. (cm)", LOW, "{:.1f}"),
+    ("Pose error MPJPE (cm)", POSE, "{:.1f}"),
+    ("Bone length error (cm)", BONE, "{:.1f}"),
+    ("Acceleration error (m/s²)", ACC, "{:.1f}"),
+    ("Frames below floor (%)", BELOW, "{:.0f}"),
 ]
 TX, TY, TW = 8.0, 1.4, 4.85
 tbl = s4.shapes.add_table(len(rows) + 2, 7, Inches(TX), Inches(TY), Inches(TW), Inches(0.3 * (len(rows) + 2))).table
-widths = [1.73] + [0.52] * 6
-for i, wd in enumerate(widths):
+for i, wd in enumerate([1.73] + [0.52] * 6):
     tbl.columns[i].width = Inches(wd)
 
 
@@ -256,76 +293,91 @@ def cell(r, c, s, bold=False, color=TEXT, fill=None, size=9, align=PP_ALIGN.CENT
 
 tbl.first_row = False
 tbl.horz_banding = False
-cell(0, 0, "", fill=WHITE)
+cell(0, 0, "vs ground truth", bold=True, color=MUTED, align=PP_ALIGN.LEFT, size=8.5)
 tbl.cell(0, 1).merge(tbl.cell(0, 3))
 tbl.cell(0, 4).merge(tbl.cell(0, 6))
-cell(0, 1, "Jump rope", bold=True, color=WHITE, fill=BLUE)
-cell(0, 4, "Dance", bold=True, color=WHITE, fill=BLUE)
-cell(1, 0, "metric", bold=True, color=MUTED, align=PP_ALIGN.LEFT)
+cell(0, 1, "Cartwheel", bold=True, color=WHITE, fill=BLUE)
+cell(0, 4, "Back flip", bold=True, color=WHITE, fill=BLUE)
+cell(1, 0, "metric", bold=True, color=MUTED, align=PP_ALIGN.LEFT, size=8.5)
 for c, (lab, col) in enumerate([("raw", MUTED), ("prov.", ORANGE), ("ours", BLUE)] * 2, start=1):
     cell(1, c, lab, bold=True, color=col, fill=TINT)
 for r, (lab, key, fmt) in enumerate(rows, start=2):
     cell(r, 0, lab, align=PP_ALIGN.LEFT, size=8.5)
-    for v, vid in enumerate((JR, DN)):
-        for k, s in enumerate(("raw", "provided", "ours")):
-            val = vid[s][key]
-            cell(r, 1 + 3 * v + k, fmt(val), bold=(s == "ours"), color=BLUE if s == "ours" else TEXT,
+    for v, vid in enumerate(("acro_cartwheel", "acro_backflip")):
+        vals = [g(vid, s, key) for s in ("raw", "provided", "ours")]
+        best = fmt.format((max if key == "frames used (%)" else min)(vals))
+        for k, val in enumerate(vals):
+            cell(r, 1 + 3 * v + k, fmt.format(val), bold=fmt.format(val) == best, color=BLUE if k == 2 else TEXT,
                  fill=WHITE if r % 2 else RGBColor(0xF7, 0xF7, 0xF7))
-text(s4, TX, TY + 0.3 * (len(rows) + 2) + 0.06, TW, 0.3,
-     [f"영상에서 잰 줄넘기 골반 진폭 {P['jr_hip_range_video_cm']:.0f} cm · jitter = 관절 가속도 평균 · "
-      "Glitch = 앞뒤 프레임 직선에서 10 cm 이상 벗어난 프레임"], size=8, color=MUTED)
+text(s4, TX, TY + 0.3 * (len(rows) + 2) + 0.06, TW, 0.45,
+     ["굵게 = 가장 좋은 값(프레임은 높을수록, 나머지는 낮을수록). 자세 오차는 골반 위치와 클립 전체 회전 1개만 맞춘 뒤 계산 "
+      "(뒤집혀 나온 프레임은 그대로 오답). 가속도 오차 = 추정과 정답의 관절 가속도 차이 → 떨림·튐."],
+     size=7.5, color=MUTED, space=0)
 
-heading(s4, 0.5, 5.58, 7.3, "", "Analysis")
-text(s4, 0.5, 5.95, 7.3, 1.4, [
+heading(s4, 0.5, 4.55, 7.3, "", "Analysis")
+text(s4, 0.5, 4.92, 7.35, 2.4, [
     [("수업 방법  ", {"bold": True, "color": ORANGE}),
-     (f"바닥 관통은 100 % → 0 %로 해결. 하지만 매 프레임 발을 0에 붙여 줄넘기의 공중 구간이 0 %가 되고(a), "
-      f"발끝 노이즈가 몸 전체로 퍼져 jitter가 오히려 늘었다({JR['raw']['jitter all joints (m/s^2)']:.1f} → "
-      f"{JR['provided']['jitter all joints (m/s^2)']:.1f}). 댄스는 {DN['provided']['clamped joint values']}개 값이 0으로 눌렸다(c).", {})],
+     (f"서 있을 때는 잘 맞지만 뒤집히면 발끝이 기준이 되어 골반이 바닥까지 내려간다(뒤집힌 구간 골반 오차 옆돌기 "
+      f"{g('acro_cartwheel', 'provided', HIPU):.0f} cm, 백플립 {g('acro_backflip', 'provided', HIPU):.0f} cm). "
+      "자세와 떨림은 그대로다.", {})],
     [("우리 방법  ", {"bold": True, "color": BLUE}),
-     (f"관통 0 %를 유지하면서 점프 높이(골반 진폭 {JR['ours']['hip height range (cm)']:.0f} cm, 영상 "
-      f"{P['jr_hip_range_video_cm']:.0f} cm)를 되살렸고, 튐·jitter·뼈 길이 변동을 크게 줄였다(표).", {})],
-], size=11, space=6)
-text(s4, 8.0, 5.0, 4.85, 2.2, [
+     (f"뒤집힌 구간 골반 오차 {g('acro_cartwheel', 'provided', HIPU):.0f} → {g('acro_cartwheel', 'ours', HIPU):.0f} cm, "
+      f"{g('acro_backflip', 'provided', HIPU):.0f} → {g('acro_backflip', 'ours', HIPU):.0f} cm. 가속도 오차 "
+      f"{g('acro_cartwheel', 'raw', ACC):.0f} → {g('acro_cartwheel', 'ours', ACC):.0f} m/s². 모든 프레임에 자세가 있다.", {})],
+    [("실패  ", {"bold": True, "color": RED}),
+     (f"백플립 최고점은 늦고 낮다(b). MediaPipe가 놓친 프레임({', '.join(map(str, P['missing']['acro_backflip']))})이 "
+      f"공중 구간에 몰려 있어 보간으로 채웠고, 이 동작은 DEV보다 "
+      f"빠르다(99 % 대역 {T['band99']['acro_backflip']:.0f} Hz). 자세 오차는 "
+      f"{g('acro_backflip', 'raw', POSE):.0f} → {g('acro_backflip', 'ours', POSE):.0f} cm로 오히려 늘었다. "
+      "후처리는 MediaPipe가 틀린 자세를 고치지 못한다.", {})],
+], size=9.5, space=4)
+real = []
+if JR and "jr_hip_range_video_cm" in P:
+    real = [f"실제 영상 점검(정답 없음): 줄넘기 골반 진폭 영상 {P['jr_hip_range_video_cm']:.0f} cm ↔ 우리 "
+            f"{JR['ours']['hip height range (cm)']:.0f} cm, 수업 방법 {JR['provided']['hip height range (cm)']:.0f} cm."]
+text(s4, TX, 5.25, TW, 2.0, [
     [("읽는 법", {"bold": True, "color": BLUE})],
-    "raw의 '바닥 아래 100 %'는 골반 원점 좌표 때문 (②번 슬라이드 a).",
-    f"댄스 공중 {DN['ours']['airborne frames (lowest >3cm, %)']:.0f} %는 회전·도약 구간. 발이 치마에 가린 프레임은 "
-    "측정 대신 0을 쓰기 때문에 줄넘기보다 낮다.",
-    f"뼈 CV가 0이 아닌 이유: 고정 후 스무딩 (③번 슬라이드 b).",
-], size=9.5, space=3)
-notes(s4, "수치는 results/metrics.json에서 읽어 자동으로 채웠다. s4_compare.py가 그림, s3_postprocess.py가 표를 만든다.")
+    "raw 골반 오차가 ~90 cm인 이유: 골반이 원점(높이 0)이라서.",
+    f"서 있을 때 남는 ~8 cm 차이: MediaPipe 다리가 정답보다 짧아서(정강이 {P['shin_cm']['raw_median']:.0f} vs "
+    f"{P['shin_cm']['true']:.0f} cm) 몸 전체가 낮게 놓인다.",
+] + real, size=9, space=3)
+notes(s4, "수치는 results/metrics.json에서 읽어 자동으로 채웠다. s5_compare.py가 그림, s4_postprocess.py가 표를 만든다.")
 
 # ============================================================== slide 5: visualization + conclusion
 clear_body(s5, "Results & Evaluation: Visualization")
-picture(s5, os.path.join(FIG, "fig5_keyframes.png"), 0.4, 1.4, h=5.75, name="fig_keyframes")
-VX = 6.95
-heading(s5, VX, 1.38, 5.9, "", "Bonus: better visualization")
-picture(s5, os.path.join(FIG, "viser_mixkit_725_65_crop.png"), VX, 1.78, w=3.3, name="viser_shot")
-text(s5, VX + 3.45, 1.8, 2.45, 1.9, [
+picture(s5, os.path.join(FIG, "fig5_keyframes.png"), 0.4, 1.38, h=5.85, name="fig_keyframes")
+VX = 6.0
+heading(s5, VX, 1.38, 6.85, "", "Bonus: better visualization")
+shot = os.path.join(FIG, "viser_acro_cartwheel_crop.png")
+if os.path.exists(shot):
+    picture(s5, shot, VX, 1.78, w=3.6, name="viser_shot")
+text(s5, VX + 3.75, 1.8, 3.1, 1.9, [
     [("viser 비교 뷰어", {"bold": True, "color": BLUE})],
-    "s6_viser_compare.py",
-    "3가지를 한 바닥에 나란히 재생",
+    "s7_viser_compare.py",
+    "정답 · raw · 수업 · 우리 방법을 한 바닥에 나란히 재생",
     [("접지 = 초록", {"color": RGBColor(0x2E, 0x8B, 0x57)}), (" · ", {}), ("관통 = 빨강", {"color": RED})],
-    "프레임·속도 슬라이더, 영상 선택,",
-    "스크린샷 저장 버튼",
-], size=9.5, space=2)
-text(s5, VX, 3.85, 5.9, 0.75, [
-    [("왼쪽 그림  ", {"bold": True}), ("영상 | raw | 수업 | 우리 방법을 같은 프레임에서 비교 (바닥 그림자, 초록 = 접지). "
-                                    "공중 최고점에서 수업 방법은 0 cm, 우리 방법은 영상처럼 +14 cm.", {})],
-    [("+ ", {"bold": True}), ("compare_*.gif (영상과 3D 동기 재생), Unity용 CSV(참고 코드와 같은 형식)도 두 방법 모두 출력.", {})],
-], size=9.5, space=3)
-text(s5, VX, 4.5, 5.9, 0.25, [[("Code  ", {"bold": True, "color": BLUE}),
+    "프레임·속도 슬라이더, 영상 선택, 스크린샷 버튼",
+], size=9, space=2)
+text(s5, VX, 3.85, 6.85, 0.75, [
+    [("왼쪽 그림  ", {"bold": True}), ("같은 프레임을 영상 | 정답 | raw | 수업 | 우리 방법으로 비교 (정답은 카메라 방향으로 회전). "
+                                    "옆돌기 뒤집힘: 수업 방법 골반이 실제보다 50 cm 낮다. 백플립: 우리 방법도 최고점을 놓친다.", {})],
+    [("+ ", {"bold": True}), ("compare_*.gif(영상과 3D 동기 재생), Unity용 CSV(참고 코드와 같은 형식) 출력.", {})],
+], size=9, space=3)
+text(s5, VX, 4.6, 6.85, 0.25, [[("Code  ", {"bold": True, "color": BLUE}),
                                 ("github.com/kisan2970/ai-ml-3d-motion-postprocessing", {})]], size=9.5, name="repo_link")
-box(s5, VX, 4.85, 5.9, 2.35, fill=TINT, name="conclusion_box")
-text(s5, VX + 0.2, 4.95, 5.5, 2.2, [
+box(s5, VX, 4.95, 6.85, 2.3, fill=TINT, name="conclusion_box")
+text(s5, VX + 0.2, 5.03, 6.5, 2.15, [
     [("결론", {"bold": True, "color": BLUE, "size": 12})],
-    "수업 방법은 '발 = 바닥'을 매 프레임 강제해서 바닥 관통을 없애는 대신 점프와 발 모양을 지운다. "
-    "영상에서 직접 잰 지면 이격으로 높이를 정하면 관통 0 %를 유지하면서 점프가 살아난다.",
-    [("한계", {"bold": True, "color": RED, "size": 11})],
-    "• 수평 이동(x, z)은 아직 복원하지 않음 (골반 원점 그대로)",
-    "• 카메라가 고정이고 발이 보여야 측정 가능 (안 보이면 0으로 대체)",
-    "• 원근 때문에 앞뒤로 움직이면 이격 측정에 오차",
-], size=9.5, space=2)
-notes(s5, "GIF는 figures/compare_mixkit_725.gif, figures/compare_dance_reel.gif. viser는 python s6_viser_compare.py mixkit_725.")
+    f"'발 = 바닥'은 곡예에서 깨지는 가정이다. 가장 낮은 관절과 영상에서 잰 이격으로 바닥을 정하고 놓친 프레임을 180° "
+    f"재검출로 채우면, 뒤집힌 구간의 골반 높이 오차가 "
+    f"{g('acro_cartwheel', 'provided', HIPU) / g('acro_cartwheel', 'ours', HIPU):.0f}배(옆돌기), "
+    f"{g('acro_backflip', 'provided', HIPU) / g('acro_backflip', 'ours', HIPU):.0f}배(백플립) 줄고 모든 프레임에 자세가 생긴다.",
+    [("한계 → 기말에서", {"bold": True, "color": RED, "size": 11})],
+    f"• 뒤집힌 자세 자체가 MediaPipe 오류다(정답 대비 ~{pe['upside_down']:.0f} cm) → 분류기 입력에도 180° 재검출과 회전 정규화 필요",
+    "• 빠른 공중 동작은 놓친 프레임이 길어서 보간에 한계가 있다 · 수평 이동(x, z)은 복원하지 않았다",
+    "• 가상 영상으로 검증했다 → 실제 촬영 영상에서 다시 확인한다",
+], size=9, space=2)
+notes(s5, "GIF는 figures/compare_acro_cartwheel.gif, compare_acro_backflip.gif. viser는 python s7_viser_compare.py acro_cartwheel.")
 
 prs.save(OUT)
 print("saved", OUT)

@@ -1,20 +1,40 @@
 {
-  "raw_lowest_joint_cm": {
-    "mixkit_725": 84.47962403297424,
-    "dance_reel": 75.95585584640503
+  "example_frames": {
+    "upright": 40,
+    "upside_down": 94
   },
-  "jr_hip_range_raw_cm": 0.14620940783061087,
-  "jr_hip_range_video_cm": 20.659475394362627,
-  "dn_missing": [
-    57,
-    223,
-    224,
-    225,
-    226
-  ],
-  "dn_glitch_frames": 236,
+  "cartwheel_pose_err_cm": {
+    "upright": 23.626476780963316,
+    "upside_down": 71.30715668391501
+  },
+  "missing": {
+    "acro_cartwheel": [
+      0,
+      90,
+      91,
+      101
+    ],
+    "acro_backflip": [
+      28,
+      34,
+      35,
+      36,
+      37
+    ]
+  },
+  "backflip_true_hip_range_cm": 74.87034201622009,
+  "backflip_raw_hip_range_cm": 0.24891993962228298,
+  "raw_lowest_joint_cm": {
+    "acro_cartwheel": 82.84881114959717,
+    "acro_backflip": 84.21635031700134
+  },
   "bone_cv_raw": {
-    "mixkit_725": 6.189528771675644,
-    "dance_reel": 19.787531179687594
-  }
+    "acro_cartwheel": 15.372472774517586,
+    "acro_backflip": 14.221794014751085
+  },
+  "shin_cm": {
+    "raw_median": 39.401527806695356,
+    "true": 45.42890726679853
+  },
+  "jr_hip_range_video_cm": 20.659475394362627
 }

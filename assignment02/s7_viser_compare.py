@@ -1,10 +1,10 @@
 """Bonus - interactive 3D comparison in viser (same tool as the reference code, extended).
 
-Three skeletons side by side on one floor: raw (grey) | provided (orange) | ours (blue).
+Four skeletons side by side on one floor: ground truth (black) | raw (grey) | provided (orange) | ours (blue).
 GUI: play/pause, frame slider, speed, video picker; joints touching the floor turn green;
 joints below the floor turn red.
 
-python s6_viser_compare.py [mixkit_725|dance_reel] [frame]   ->  http://localhost:8080
+python s7_viser_compare.py [acro_cartwheel|acro_backflip] [frame]   ->  http://localhost:8080
 """
 import sys
 import time
@@ -14,8 +14,20 @@ import viser
 
 import motionlib as m
 
-COL = {"raw": (0.55, 0.55, 0.55), "provided": (0.78, 0.39, 0.10), "ours": (0.0, 0.42, 0.72)}
-OFFSET = {"raw": -1.3, "provided": 0.0, "ours": 1.3}
+COL = {"truth": (0.17, 0.17, 0.17), "raw": (0.55, 0.55, 0.55), "provided": (0.78, 0.39, 0.10),
+       "ours": (0.0, 0.42, 0.72)}
+OFFSET = {"truth": -1.95, "raw": -0.65, "provided": 0.65, "ours": 1.95}
+
+
+def truth_skeleton(g):
+    """Motion-capture joints -> drawable 33-joint array (no face / heel joints in the mocap skeleton)."""
+    p = g.copy()
+    p[:, 29], p[:, 30] = p[:, 27], p[:, 28]
+    hip = np.nanmean(p[:, [23, 24]], 1)
+    p = np.where(np.isnan(p), hip[:, None], p)
+    up = p[:, [11, 12]].mean(1) - hip
+    p[:, 0] = p[:, [11, 12]].mean(1) + 0.22 * up / np.linalg.norm(up, axis=1, keepdims=True)
+    return p
 
 
 def load(name):
@@ -25,6 +37,8 @@ def load(name):
     seqs = {k: np.load(m.RESULTS / f"{name}_{k}.npy") for k in ("raw", "provided")}
     seqs = {k: v[idx] for k, v in seqs.items()}
     seqs["ours"] = ours
+    d = m.load(name)
+    seqs["truth"] = truth_skeleton(m.gt_camera_yaw(d, ours)) if "gt" in d else np.full_like(ours, np.nan)
     for k in seqs:  # centre each skeleton horizontally on its own lane (keep heights untouched)
         c = (seqs[k][:, 23] + seqs[k][:, 24]) / 2
         seqs[k] = seqs[k] - np.stack([c[:, 0], np.zeros(len(c)), c[:, 2]], 1)[:, None] + np.array([OFFSET[k], 0, 0])
@@ -80,7 +94,7 @@ def main(name, start_frame=None):
             c[p[:, 1] < -0.02] = (0.8, 0.1, 0.1)      # below the floor
             pts_h.points, pts_h.colors = p, c
             bone_h.points = np.array([[p[a], p[b]] for a, b in m.DRAW_BONES])
-            text.append(f"**{k}** lowest {p[:, 1].min() * 100:+.1f} cm")
+            text.append(f"**{k}** hip {np.mean(p[[23, 24], 1]) * 100:.0f} cm")
         gui_low.content = " · ".join(text)
         if gui_play.value:
             gui_frame.value = (f + 1) % T()
@@ -88,5 +102,5 @@ def main(name, start_frame=None):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "mixkit_725",       # optional 2nd arg: start paused at that frame
+    main(sys.argv[1] if len(sys.argv) > 1 else "acro_cartwheel",       # optional 2nd arg: start paused at that frame
          int(sys.argv[2]) if len(sys.argv) > 2 else None)

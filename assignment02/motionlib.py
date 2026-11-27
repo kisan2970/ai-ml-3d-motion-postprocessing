@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from scipy.interpolate import CubicSpline
+from scipy.interpolate import PchipInterpolator
 from scipy.ndimage import median_filter, minimum_filter1d, uniform_filter1d
 from scipy.signal import butter, filtfilt, savgol_filter
 
@@ -19,7 +19,12 @@ FIGS = HERE / "figures"
 for d in (RESULTS, FIGS):
     d.mkdir(exist_ok=True)
 
-VIDEOS = {"mixkit_725": "Jump rope", "dance_reel": "Contemporary dance"}
+# final-project videos (rendered from CMU mocap -> ground truth). Parameters are chosen on DEV, reported on VIDEOS.
+VIDEOS = {"acro_cartwheel": "Cartwheel", "acro_backflip": "Back flip"}
+DEV = {"dev_cartwheel": "Cartwheel (other subject)", "dev_backroll": "Back roll", "dev_handstand": "Handstand",
+       "dev_jumpturn": "Jump turn"}
+REAL = {"mixkit_725": "Jump rope (real)", "dance_reel": "Contemporary dance (real)"}   # real-camera check, no GT
+GT_J = [11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28, 31, 32]   # joints that exist in the mocap skeleton
 
 L_HIP, R_HIP, L_SH, R_SH = 23, 24, 11, 12
 FOOT = [27, 28, 29, 30, 31, 32]  # ankles, heels, foot index
@@ -35,9 +40,20 @@ DRAW_BONES = [(11, 12), (12, 14), (14, 16), (11, 13), (13, 15), (11, 23), (12, 2
 
 
 # ----------------------------------------------------------------------------- loading
-def load(name):
+def load(name, rescue=True):
+    """rescue=True: frames the tracker lost are replaced by the 180-degree re-detection (s1_extract.py).
+    world_plain always holds exactly what the MediaPipe tracker returned (used for 'raw' and 'provided')."""
     d = np.load(DATA / f"{name}.npz")
-    return dict(world=d["world"], image=d["image"], vis=d["vis"], fps=float(d["fps"]), size=d["size"])
+    r = rescue and "world_rot" in d
+    out = dict(world=d["world_rot" if r else "world"], image=d["image_rot" if r else "image"],
+               vis=d["vis_rot" if r else "vis"], world_plain=d["world"], fps=float(d["fps"]), size=d["size"],
+               rescued=d["rescued"] if "rescued" in d else np.zeros(len(d["world"]), bool))
+    if "gt_zup" in d:                                   # Blender z-up -> y-up, heights measured from the floor
+        g = d["gt_zup"]
+        out["gt"] = np.stack([g[..., 0], g[..., 2] - float(d["floor_z"]), -g[..., 1]], -1)
+        out["head_minus_hip"] = d["head_minus_hip"]
+        out["inverted"] = d["head_minus_hip"] < 0
+    return out
 
 
 def provided_input(world):
@@ -59,6 +75,16 @@ def provided_height_correction(raw_seq):
 
 
 # ----------------------------------------------------------------------------- bonus steps
+def interp_inside(t_ok, v_ok, t_new):
+    """Shape-preserving cubic (PCHIP) between valid samples: unlike a plain cubic spline it never overshoots
+    the neighbouring samples, which matters when many frames in a row are missing (upside-down phases).
+    No extrapolation: before the first / after the last valid sample the nearest valid value is held."""
+    out = PchipInterpolator(t_ok, v_ok, axis=0)(t_new)
+    out[t_new < t_ok[0]] = v_ok[0]
+    out[t_new > t_ok[-1]] = v_ok[-1]
+    return out
+
+
 def fill_gaps(x):
     """Cubic-spline interpolation over NaN frames (per joint / coordinate). x: (T, ...)"""
     x = x.copy()
@@ -67,7 +93,7 @@ def fill_gaps(x):
     ok = ~np.isnan(flat[:, 0])
     if ok.all():
         return x
-    flat[~ok] = CubicSpline(t[ok], flat[ok], axis=0)(t[~ok])
+    flat[~ok] = interp_inside(t[ok], flat[ok], t[~ok])
     return flat.reshape(x.shape)
 
 
@@ -83,7 +109,7 @@ def remove_spikes(x, win=7, k=4.0, min_dev=0.04):
     for j in range(x.shape[1]):
         b = bad[:, j]
         if b.any() and (~b).sum() > 3:
-            out[b, j] = CubicSpline(t[~b], x[~b, j], axis=0)(t[b])
+            out[b, j] = interp_inside(t[~b], x[~b, j], t[b])
     return out, bad
 
 
@@ -203,23 +229,36 @@ def contact_aware_ground(x, root_y, fps, window_s=2.0, pct=5, snap_cm=3.0):
     return y, contact, floor
 
 
-def ours(d, smoother="butter"):
+PARAMS = dict(cutoff=4.0, min_vis=0.5)    # defaults; s3_tune.py picks the final values on the DEV clips
+if (RESULTS / "params.json").exists():
+    import json as _json
+    PARAMS.update(_json.load(open(RESULTS / "params.json")))
+
+
+def ours(d, smoother="butter", cutoff=None, min_vis=None, bones=True, despike=True):
     """Full bonus pipeline. Returns dict of every intermediate stage."""
     fps = d["fps"]
+    cutoff = PARAMS["cutoff"] if cutoff is None else cutoff
+    min_vis = PARAMS["min_vis"] if min_vis is None else min_vis
     st = {}
     w = fill_gaps(d["world"]); img = fill_gaps(d["image"])
     st["gap_filled"] = w
-    w, spikes = remove_spikes(w)
+    w, spikes = remove_spikes(w) if despike else (w, np.zeros(w.shape[:2], bool))
     st["despiked"], st["spike_mask"] = w, spikes
-    w = fix_bone_lengths(w)          # before smoothing: on noisy data a foreshortened bone has a noisy direction,
+    if bones:
+        w = fix_bone_lengths(w)      # before smoothing: on noisy data a foreshortened bone has a noisy direction,
     st["bones_fixed"] = w            # smoothing afterwards removes that noise (bones then stay within ~1-2 %)
-    w = {"butter": butter_lowpass, "savgol": savgol, "oneeuro": one_euro}[smoother](w, fps)
+    if smoother == "butter":
+        w = butter_lowpass(w, fps, cutoff)
+    elif smoother != "none":
+        w = {"savgol": savgol, "oneeuro": one_euro}[smoother](w, fps)
     st["smoothed"] = w
-    img = butter_lowpass(remove_spikes(np.dstack([img, np.zeros(img.shape[:2])]))[0][..., :2], fps)
+    img = butter_lowpass(remove_spikes(np.dstack([img, np.zeros(img.shape[:2])]), min_dev=5.0)[0][..., :2], fps)  # px
     _, ppm = root_height_from_image(img, w, fps)
     clr, floor_px = clearance_from_image(img, ppm, fps)
     st["clearance_raw"] = clr
-    clr, gate = gate_by_visibility(clr, img, fill_gaps(np.where(np.isnan(d["world"][:, :, 0]), np.nan, d["vis"])), fps)
+    vis = fill_gaps(np.where(np.isnan(d["world"][:, :, 0]), np.nan, d["vis"]))
+    clr, gate = gate_by_visibility(clr, img, vis, fps, min_vis) if min_vis > 0 else (clr, np.ones_like(clr))
     st["clearance"], st["gate"], st["px_per_m"], st["floor_px"] = clr, gate, ppm, floor_px
     final, contact = ground_with_clearance(w, clr, fps)
     st["final"], st["contact"] = final, contact
@@ -276,3 +315,73 @@ def metrics(x, fps, n_missing=0, clamped=None):
         "airborne frames (lowest >3cm, %)": float(np.mean(low > 0.03) * 100),
         "clamped joint values": int(clamped) if clamped is not None else 0,
     }
+
+
+# ----------------------------------------------------------------------------- ground-truth evaluation
+def _hip_centred(x):
+    return x[:, GT_J] - (x[:, [L_HIP]] + x[:, [R_HIP]]) / 2
+
+
+def _kabsch(A, B):
+    """Rotation R that minimises |A R - B| (no scale, no reflection)."""
+    U, _, Vt = np.linalg.svd(A.T @ B)
+    D = np.eye(3)
+    D[2, 2] = np.sign(np.linalg.det(U @ Vt))
+    return U @ D @ Vt
+
+
+def gt_metrics(x, d, idx=None):
+    """Errors of a (T',33,3) sequence against the motion-capture ground truth (cm).
+    idx: video frame of every row of x (the provided pipeline drops frames). Heights are compared directly
+    (both y up, 0 = floor), so the floor placement is tested; the pose itself is compared after removing the
+    hip position and ONE rotation for the whole clip (camera vs world axes), so a body that MediaPipe turned
+    the wrong way up in some frames still counts as wrong."""
+    idx = np.arange(len(x)) if idx is None else idx
+    g, inv = d["gt"][idx], d["inverted"][idx]
+    ok = ~np.isnan(x[:, 0, 0])
+    x, g, inv = x[ok], g[ok], inv[ok]
+    hip = lambda a: (a[:, L_HIP, 1] + a[:, R_HIP, 1]) / 2
+    e_hip = np.abs(hip(x) - hip(g)) * 100
+    e_low = np.abs(x[:, GT_J, 1].min(1) - g[:, GT_J, 1].min(1)) * 100
+    A, B = _hip_centred(x), _hip_centred(g)
+    R = _kabsch(A.reshape(-1, 3), B.reshape(-1, 3))
+    e_pose = np.linalg.norm(A @ R - B, axis=-1).mean(1) * 100
+    e_bone = np.mean([np.abs(np.linalg.norm(x[:, c] - x[:, p], axis=1) - np.linalg.norm(g[:, c] - g[:, p], axis=1))
+                      for p, c in LIMB_BONES], 0) * 100
+    fps = d["fps"]
+    consecutive = np.diff(idx[ok]) == 1                           # acceleration only where 3 frames are adjacent
+    c3 = consecutive[:-1] & consecutive[1:]
+    acc = lambda a: (a[:-2] - 2 * a[1:-1] + a[2:]) * fps ** 2
+    e_acc = np.linalg.norm(acc(A @ R) - acc(B), axis=-1).mean(1)[c3]
+    low_all = x[:, :, 1].min(1)
+    T = len(d["gt"])
+    return {
+        "frames used (%)": 100 * len(x) / T,
+        "hip height error (cm)": float(e_hip.mean()),
+        "hip height error, upside-down (cm)": float(e_hip[inv].mean()) if inv.any() else float("nan"),
+        "lowest joint height error (cm)": float(e_low.mean()),
+        "pose error MPJPE (cm)": float(e_pose.mean()),
+        "pose error, upside-down (cm)": float(e_pose[inv].mean()) if inv.any() else float("nan"),
+        "bone length error (cm)": float(e_bone.mean()),
+        "acceleration error (m/s^2)": float(e_acc.mean()),
+        "below floor >2cm (% frames)": float(np.mean(low_all < -0.02) * 100),
+    }
+
+
+def score(gm):
+    """Single number used for parameter selection on the DEV clips: mean of the height, pose and bone errors (cm)."""
+    return (gm["hip height error (cm)"] + gm["lowest joint height error (cm)"] + gm["pose error MPJPE (cm)"]
+            + gm["bone length error (cm)"]) / 4
+
+
+def gt_camera_yaw(d, x):
+    """Ground truth turned about the vertical axis so it is seen from the same side as the BlazePose output x
+    (one yaw angle for the whole clip, fitted on the horizontal hip-centred joint positions). For drawing only."""
+    g = d["gt"]
+    ok = ~np.isnan(x[:, 0, 0])
+    A, B = _hip_centred(g[ok])[..., [0, 2]].reshape(-1, 2), _hip_centred(x[ok])[..., [0, 2]].reshape(-1, 2)
+    a = np.arctan2((A[:, 0] * B[:, 1] - A[:, 1] * B[:, 0]).sum(), (A * B).sum())
+    c, s = np.cos(a), np.sin(a)
+    out = g.copy()
+    out[..., 0], out[..., 2] = c * g[..., 0] - s * g[..., 2], s * g[..., 0] + c * g[..., 2]
+    return out

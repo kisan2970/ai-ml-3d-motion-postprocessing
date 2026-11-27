@@ -1,21 +1,24 @@
 @echo off
-rem Assignment 02 pipeline: extract -> problems -> post-process -> compare -> visualize -> slides
-rem   run_all.bat          all steps
+rem Assignment 02 pipeline: extract -> problems -> tune (DEV clips) -> post-process -> compare -> visualize -> slides
+rem   run_all.bat          all steps (videos must be in ..\data\raw_videos, see README)
 rem   run_all.bat viser    only the interactive viser comparison (http://localhost:8080)
+rem Python: set PY to your interpreter, e.g.  set PY=C:\path\to\envs\ai_ml_pose\python.exe
+rem         (default: "python" on PATH, i.e. the activated conda env)
 set PYTHONUTF8=1
-set "PY=C:\Users\wotjr\miniconda3\envs\ai_ml_pose\python.exe"
+if not defined PY set "PY=python"
 cd /d "%~dp0"
 if /i "%~1"=="viser" goto viser
 "%PY%" s1_extract.py        || goto fail
 "%PY%" s2_analyze_raw.py    || goto fail
-"%PY%" s3_postprocess.py    || goto fail
-"%PY%" s4_compare.py        || goto fail
-"%PY%" s5_visualize.py      || goto fail
-python ppt\fill_template.py || goto fail
+"%PY%" s3_tune.py           || goto fail
+"%PY%" s4_postprocess.py    || goto fail
+"%PY%" s5_compare.py        || goto fail
+"%PY%" s6_visualize.py      || goto fail
+"%PY%" ppt\fill_template.py || goto fail
 echo done.
 goto end
 :viser
-"%PY%" s6_viser_compare.py mixkit_725
+"%PY%" s7_viser_compare.py acro_cartwheel
 goto end
 :fail
 echo [ERROR] step failed - see the message above.

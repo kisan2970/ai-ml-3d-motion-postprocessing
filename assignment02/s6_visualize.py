@@ -1,10 +1,10 @@
 """Bonus - better visualization.
 
-  figures/fig5_keyframes.png   video | raw | provided | ours, 3D with floor, ground shadow and contact markers
-  figures/compare_jumprope.gif / compare_dance.gif   animated 4-panel comparison (for the README / slides)
+  figures/fig5_keyframes.png   video | ground truth | raw | provided | ours, 3D with floor, ground shadow and contact markers
+  figures/compare_acro_cartwheel.gif / compare_acro_backflip.gif   animated 4-panel comparison (for the README / slides)
 
-python s5_visualize.py           (stills + both GIFs)
-python s5_visualize.py --stills  (stills only)
+python s6_visualize.py           (stills + both GIFs)
+python s6_visualize.py --stills  (stills only)
 """
 import sys
 
@@ -13,7 +13,7 @@ import numpy as np
 from matplotlib.animation import FuncAnimation, PillowWriter
 
 import motionlib as m
-from plotstyle import BAD, MUTED, OURS, PROV, RAW, plt, save
+from plotstyle import BAD, INK, MUTED, OURS, PROV, RAW, plt, save
 
 R = m.RESULTS
 CONTACT = "#2E8B57"
@@ -45,7 +45,7 @@ def crop_person(im, img_pts):
     h, w = im.shape[:2]
     x0, y0 = np.nanmin(img_pts, 0)
     x1, y1 = np.nanmax(img_pts, 0)
-    cx, cy, s = (x0 + x1) / 2, (y0 + y1) / 2, max(x1 - x0, y1 - y0) * 0.65
+    cx, cy, s = (x0 + x1) / 2, (y0 + y1) / 2, max(max(x1 - x0, y1 - y0) * 0.65, 0.22 * h)   # min size: bad landmarks
     a, b = int(max(cx - s, 0)), int(min(cx + s, w))
     c, d = int(max(cy - s, 0)), int(min(cy + s, h))
     return im[c:d, a:b]
@@ -78,35 +78,53 @@ def draw3d(ax, pose, color, floor=0.0, centre=None, shadow=True, dashed=False, z
 
 
 def keyframe_figure():
-    jr, dn = load("mixkit_725"), load("dance_reel")
-    jst = np.load(R / "mixkit_725_ours_stages.npz")
-    clr = jst["clearance"]
-    f_contact = int(np.argmin(clr[30:80]) + 30)
-    f_peak = int(np.argmax(clr[30:80]) + 30)
-    cols = [("mixkit_725", jr, f_contact, "jump rope: contact"), ("mixkit_725", jr, f_peak, "jump rope: flight peak"),
-            ("dance_reel", dn, 300, "dance: turn"), ("dance_reel", dn, 474, "dance: kneel")]
-    imgs = {n: video_frames(n, [c[2] for c in cols if c[0] == n]) for n in ("mixkit_725", "dance_reel")}
-    image = {n: m.load(n)["image"] for n in ("mixkit_725", "dance_reel")}
-    rows = [("video", None, None), ("raw", "raw", RAW), ("provided", "provided", PROV), ("ours", "ours", OURS)]
-    fig = plt.figure(figsize=(9.6, 8.4))
+    cw, bf = load("acro_cartwheel"), load("acro_backflip")
+    dcw, dbf = m.load("acro_cartwheel"), m.load("acro_backflip")
+    for s, d in ((cw, dcw), (bf, dbf)):
+        s["truth"] = m.gt_camera_yaw(d, s["ours"])
+    hip = lambda d: (d["gt"][:, 23, 1] + d["gt"][:, 24, 1]) / 2
+    inv_cw = np.where(dcw["inverted"])[0]
+    f_cw_hands = int(inv_cw[0]) - 4                                   # hands reach the floor
+    f_cw_inv = int(np.argmin(dcw["head_minus_hip"]))                  # fully upside down
+    f_bf_peak = int(np.argmax(hip(dbf)))                              # highest point of the flip
+    f_bf_land = f_bf_peak + int(np.argmin(hip(dbf)[f_bf_peak:]))      # deepest point of the landing
+    cols = [("acro_cartwheel", cw, f_cw_hands, "cartwheel: hands down"),
+            ("acro_cartwheel", cw, f_cw_inv, "cartwheel: upside-down"),
+            ("acro_backflip", bf, f_bf_peak, "back flip: peak"), ("acro_backflip", bf, f_bf_land, "back flip: landing")]
+    imgs = {n: video_frames(n, [c[2] for c in cols if c[0] == n]) for n in m.VIDEOS}
+    image = {n: m.fill_gaps(m.load(n)["image"]) for n in m.VIDEOS}      # missing frames: interpolated crop box
+    rows = [("video", None, None), ("truth", "truth", INK), ("raw", "raw", RAW), ("provided", "provided", PROV),
+            ("ours", "ours", OURS)]
+    nr = len(rows)
+    fig = plt.figure(figsize=(9.6, 10.2))
     for ci, (n, seq, f, title) in enumerate(cols):
         for ri, (rlab, key, col) in enumerate(rows):
             if key is None:
-                ax = fig.add_subplot(4, 4, ci + 1)
+                ax = fig.add_subplot(nr, 4, ci + 1)
                 pts = image[n][f]
-                ax.imshow(crop_person(imgs[n][f], pts[~np.isnan(pts[:, 0])] if not np.isnan(pts).all() else np.array([[0, 0], [1, 1]])))
+                ax.imshow(crop_person(imgs[n][f], pts[~np.isnan(pts[:, 0])] if not np.isnan(pts).all()
+                                      else np.array([[0, 0], [1, 1]])))
                 ax.axis("off")
                 ax.set_title(title, fontsize=9)
             else:
-                ax = fig.add_subplot(4, 4, 4 * ri + ci + 1, projection="3d")
-                draw3d(ax, seq[key][f], col, dashed=key == "raw", zlim=(-1.0, 0.85) if key == "raw" else (-0.05, 1.8))
-                low = seq[key][f][:, 1].min()
-                ax.text2D(0.5, 0.02, f"lowest joint {round(low * 100) + 0:+d} cm", transform=ax.transAxes, ha="center",
-                          fontsize=9, color=BAD if low < -0.02 else MUTED)
+                ax = fig.add_subplot(nr, 4, 4 * ri + ci + 1, projection="3d")
+                p = seq[key][f].copy()
+                if key == "truth":                                    # mocap has no face joints: draw a head marker
+                    p[29], p[30] = p[27], p[28]                       # no heel joints: heel = ankle
+                    p = np.where(np.isnan(p), np.nanmean(p[[23, 24]], 0), p)
+                    up = p[[11, 12]].mean(0) - p[[23, 24]].mean(0)
+                    p[0] = p[[11, 12]].mean(0) + 0.22 * up / np.linalg.norm(up)
+                draw3d(ax, p, col, dashed=key == "raw", zlim=(-1.0, 0.85) if key == "raw" else (-0.05, 2.0))
+                low = np.nanmin(p[:, 1])
+                hh = (p[23, 1] + p[24, 1]) / 2
+                txt = f"hip {hh * 100:.0f} cm" if key != "raw" else f"lowest joint {round(low * 100):+d} cm"
+                ax.text2D(0.5, 0.02, txt, transform=ax.transAxes, ha="center", fontsize=9,
+                          color=BAD if low < -0.02 else MUTED)
             if ci == 0:
-                fig.text(0.015, 0.89 - ri * 0.235, rlab, fontsize=10, weight="bold",
-                         color={"video": "#2B2B2B", "raw": RAW, "provided": PROV, "ours": OURS}[rlab], rotation=90, va="center")
-    fig.subplots_adjust(left=0.04, right=0.99, top=0.96, bottom=0.01, wspace=0.0, hspace=0.05)
+                fig.text(0.015, 1 - (ri + 0.5) / nr * 0.97, rlab, fontsize=10, weight="bold",
+                         color={"video": "#2B2B2B", "truth": INK, "raw": RAW, "provided": PROV, "ours": OURS}[rlab],
+                         rotation=90, va="center")
+    fig.subplots_adjust(left=0.04, right=0.99, top=0.97, bottom=0.01, wspace=0.0, hspace=0.05)
     save(fig, "fig5_keyframes.png")
 
 
@@ -142,5 +160,5 @@ def gif(name, start=0, n_frames=96, step=1, fps_out=12):
 if __name__ == "__main__":
     keyframe_figure()
     if "--stills" not in sys.argv:
-        gif("mixkit_725", 0, 96, 2, 12)
-        gif("dance_reel", 200, 48, 1, 12)
+        gif("acro_cartwheel", 50, 80, 1, 12)
+        gif("acro_backflip", 0, 50, 1, 12)

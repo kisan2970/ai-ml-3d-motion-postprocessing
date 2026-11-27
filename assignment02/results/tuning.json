@@ -1,0 +1,1228 @@
+{
+ "dev": [
+  "dev_cartwheel",
+  "dev_backroll",
+  "dev_handstand",
+  "dev_jumpturn"
+ ],
+ "cutoff": {
+  "1": {
+   "score": 13.583726914172436,
+   "mean": {
+    "frames used (%)": 100.0,
+    "hip height error (cm)": 11.63477508519777,
+    "hip height error, upside-down (cm)": 9.141115390242012,
+    "lowest joint height error (cm)": 9.180982387588784,
+    "pose error MPJPE (cm)": 28.784868231850332,
+    "pose error, upside-down (cm)": 41.2076687997615,
+    "bone length error (cm)": 4.734281952052859,
+    "acceleration error (m/s^2)": 9.701211009313353,
+    "below floor >2cm (% frames)": 0.6756756756756757
+   },
+   "per": {
+    "dev_cartwheel": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 8.626380360849964,
+     "hip height error, upside-down (cm)": 11.415336148494191,
+     "lowest joint height error (cm)": 7.218832051307773,
+     "pose error MPJPE (cm)": 34.48141971634303,
+     "pose error, upside-down (cm)": 46.909152480266386,
+     "bone length error (cm)": 5.59852656957212,
+     "acceleration error (m/s^2)": 10.87833184583489,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_backroll": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 22.592278785721533,
+     "hip height error, upside-down (cm)": 9.292949288450012,
+     "lowest joint height error (cm)": 17.196654241730254,
+     "pose error MPJPE (cm)": 27.196921164887545,
+     "pose error, upside-down (cm)": 36.35202546913117,
+     "bone length error (cm)": 5.25679334350815,
+     "acceleration error (m/s^2)": 8.019638333459792,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_handstand": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 5.462841246185704,
+     "hip height error, upside-down (cm)": 6.715060733781834,
+     "lowest joint height error (cm)": 7.5280922864690325,
+     "pose error MPJPE (cm)": 35.1225841895589,
+     "pose error, upside-down (cm)": 40.36182844988692,
+     "bone length error (cm)": 4.542893741046877,
+     "acceleration error (m/s^2)": 9.30093137755531,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_jumpturn": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 9.85759994803388,
+     "hip height error, upside-down (cm)": NaN,
+     "lowest joint height error (cm)": 4.7803509708480725,
+     "pose error MPJPE (cm)": 18.33854785661186,
+     "pose error, upside-down (cm)": NaN,
+     "bone length error (cm)": 3.5389141540842903,
+     "acceleration error (m/s^2)": 10.605942480403423,
+     "below floor >2cm (% frames)": 2.7027027027027026
+    }
+   }
+  },
+  "1.5": {
+   "score": 13.337403595909814,
+   "mean": {
+    "frames used (%)": 100.0,
+    "hip height error (cm)": 11.179089612703741,
+    "hip height error, upside-down (cm)": 8.33568365675074,
+    "lowest joint height error (cm)": 9.088765586780568,
+    "pose error MPJPE (cm)": 28.948920028367663,
+    "pose error, upside-down (cm)": 41.693251375576686,
+    "bone length error (cm)": 4.1328391557872814,
+    "acceleration error (m/s^2)": 10.376452680725567,
+    "below floor >2cm (% frames)": 0.6756756756756757
+   },
+   "per": {
+    "dev_cartwheel": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 8.977905548352844,
+     "hip height error, upside-down (cm)": 11.155132655689709,
+     "lowest joint height error (cm)": 7.411604205214424,
+     "pose error MPJPE (cm)": 34.63030810146304,
+     "pose error, upside-down (cm)": 46.388751380918876,
+     "bone length error (cm)": 4.732304444769056,
+     "acceleration error (m/s^2)": 11.74818378570187,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_backroll": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 21.746525127322098,
+     "hip height error, upside-down (cm)": 7.9455231102420045,
+     "lowest joint height error (cm)": 16.506128326198862,
+     "pose error MPJPE (cm)": 27.656887959496355,
+     "pose error, upside-down (cm)": 38.56662682685123,
+     "bone length error (cm)": 4.500879718546531,
+     "acceleration error (m/s^2)": 8.758693132919976,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_handstand": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 4.739156793697706,
+     "hip height error, upside-down (cm)": 5.906395204320512,
+     "lowest joint height error (cm)": 7.660125136802755,
+     "pose error MPJPE (cm)": 35.23786177838268,
+     "pose error, upside-down (cm)": 40.124375918959934,
+     "bone length error (cm)": 3.968882810434948,
+     "acceleration error (m/s^2)": 9.498496095665939,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_jumpturn": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 9.252770981442321,
+     "hip height error, upside-down (cm)": NaN,
+     "lowest joint height error (cm)": 4.777204678906227,
+     "pose error MPJPE (cm)": 18.270622274128588,
+     "pose error, upside-down (cm)": NaN,
+     "bone length error (cm)": 3.329289649398588,
+     "acceleration error (m/s^2)": 11.500437708614477,
+     "below floor >2cm (% frames)": 2.7027027027027026
+    }
+   }
+  },
+  "2": {
+   "score": 13.19779262823278,
+   "mean": {
+    "frames used (%)": 100.0,
+    "hip height error (cm)": 10.866041557813864,
+    "hip height error, upside-down (cm)": 8.236433424925291,
+    "lowest joint height error (cm)": 9.04127739449729,
+    "pose error MPJPE (cm)": 29.028363341092298,
+    "pose error, upside-down (cm)": 42.09909258744676,
+    "bone length error (cm)": 3.8554882195276616,
+    "acceleration error (m/s^2)": 11.327081644170987,
+    "below floor >2cm (% frames)": 0.6756756756756757
+   },
+   "per": {
+    "dev_cartwheel": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 9.028188410867878,
+     "hip height error, upside-down (cm)": 10.465350668630789,
+     "lowest joint height error (cm)": 7.3043842016836935,
+     "pose error MPJPE (cm)": 34.92851200442458,
+     "pose error, upside-down (cm)": 46.571251727615845,
+     "bone length error (cm)": 4.404596630576052,
+     "acceleration error (m/s^2)": 13.093603189966077,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_backroll": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 21.6622134243226,
+     "hip height error, upside-down (cm)": 8.517788031167589,
+     "lowest joint height error (cm)": 16.33817519172632,
+     "pose error MPJPE (cm)": 27.928736040059402,
+     "pose error, upside-down (cm)": 39.684064684251105,
+     "bone length error (cm)": 4.121443435932166,
+     "acceleration error (m/s^2)": 9.77504897005885,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_handstand": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 4.634228785271318,
+     "hip height error, upside-down (cm)": 5.726161574977495,
+     "lowest joint height error (cm)": 7.7107730292327465,
+     "pose error MPJPE (cm)": 35.19443444702485,
+     "pose error, upside-down (cm)": 40.04196135047335,
+     "bone length error (cm)": 3.635584700749367,
+     "acceleration error (m/s^2)": 10.05899413978385,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_jumpturn": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 8.139535610793658,
+     "hip height error, upside-down (cm)": NaN,
+     "lowest joint height error (cm)": 4.811777155346403,
+     "pose error MPJPE (cm)": 18.06177087286036,
+     "pose error, upside-down (cm)": NaN,
+     "bone length error (cm)": 3.26032811085306,
+     "acceleration error (m/s^2)": 12.380680276875168,
+     "below floor >2cm (% frames)": 2.7027027027027026
+    }
+   }
+  },
+  "3": {
+   "score": 13.090567439584614,
+   "mean": {
+    "frames used (%)": 100.0,
+    "hip height error (cm)": 10.552635521263047,
+    "hip height error, upside-down (cm)": 8.07411978076235,
+    "lowest joint height error (cm)": 9.014383209116184,
+    "pose error MPJPE (cm)": 29.16299675069787,
+    "pose error, upside-down (cm)": 42.41089944692212,
+    "bone length error (cm)": 3.632254277261353,
+    "acceleration error (m/s^2)": 14.188052536775373,
+    "below floor >2cm (% frames)": 0.6756756756756757
+   },
+   "per": {
+    "dev_cartwheel": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 8.910872500437902,
+     "hip height error, upside-down (cm)": 10.287154709721902,
+     "lowest joint height error (cm)": 7.287321224590665,
+     "pose error MPJPE (cm)": 35.21567936116027,
+     "pose error, upside-down (cm)": 46.71862000629289,
+     "bone length error (cm)": 4.100828585860519,
+     "acceleration error (m/s^2)": 16.879162056839853,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_backroll": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 21.33998684016739,
+     "hip height error, upside-down (cm)": 8.0554389292318,
+     "lowest joint height error (cm)": 16.164545927630392,
+     "pose error MPJPE (cm)": 28.193554004456622,
+     "pose error, upside-down (cm)": 40.30800540417131,
+     "bone length error (cm)": 3.8421397821286565,
+     "acceleration error (m/s^2)": 12.34833600043837,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_handstand": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 4.5182008349528076,
+     "hip height error, upside-down (cm)": 5.879765703333348,
+     "lowest joint height error (cm)": 7.690273354689233,
+     "pose error MPJPE (cm)": 35.282502216874825,
+     "pose error, upside-down (cm)": 40.20607293030218,
+     "bone length error (cm)": 3.4016552593511054,
+     "acceleration error (m/s^2)": 12.475842590895388,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_jumpturn": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 7.441481909494087,
+     "hip height error, upside-down (cm)": NaN,
+     "lowest joint height error (cm)": 4.91539232955445,
+     "pose error MPJPE (cm)": 17.960251420299777,
+     "pose error, upside-down (cm)": NaN,
+     "bone length error (cm)": 3.184393481705132,
+     "acceleration error (m/s^2)": 15.04886949892788,
+     "below floor >2cm (% frames)": 2.7027027027027026
+    }
+   }
+  },
+  "4": {
+   "score": 13.076238104946514,
+   "mean": {
+    "frames used (%)": 100.0,
+    "hip height error (cm)": 10.492830664155832,
+    "hip height error, upside-down (cm)": 8.275569760564526,
+    "lowest joint height error (cm)": 9.025436993782153,
+    "pose error MPJPE (cm)": 29.240604093797934,
+    "pose error, upside-down (cm)": 42.57172402429209,
+    "bone length error (cm)": 3.546080668050142,
+    "acceleration error (m/s^2)": 17.229120074724158,
+    "below floor >2cm (% frames)": 0.5725182853274828
+   },
+   "per": {
+    "dev_cartwheel": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 8.90381144417191,
+     "hip height error, upside-down (cm)": 10.67210402749052,
+     "lowest joint height error (cm)": 7.338217710479592,
+     "pose error MPJPE (cm)": 35.35048081273397,
+     "pose error, upside-down (cm)": 46.86526415602381,
+     "bone length error (cm)": 3.9851160180978233,
+     "acceleration error (m/s^2)": 20.35271986249334,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_backroll": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 21.3117763812074,
+     "hip height error, upside-down (cm)": 8.274935364169576,
+     "lowest joint height error (cm)": 16.199124318866392,
+     "pose error MPJPE (cm)": 28.307135054019554,
+     "pose error, upside-down (cm)": 40.520452482256545,
+     "bone length error (cm)": 3.7221737464056583,
+     "acceleration error (m/s^2)": 15.202913606087137,
+     "below floor >2cm (% frames)": 0.6329113924050633
+    },
+    "dev_handstand": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 4.543148764092793,
+     "hip height error, upside-down (cm)": 5.879669890033484,
+     "lowest joint height error (cm)": 7.654363355444107,
+     "pose error MPJPE (cm)": 35.38157813617769,
+     "pose error, upside-down (cm)": 40.32945543459592,
+     "bone length error (cm)": 3.307759826721589,
+     "acceleration error (m/s^2)": 15.668686592201949,
+     "below floor >2cm (% frames)": 0.3058103975535168
+    },
+    "dev_jumpturn": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 7.212586067151229,
+     "hip height error, upside-down (cm)": NaN,
+     "lowest joint height error (cm)": 4.910042590338517,
+     "pose error MPJPE (cm)": 17.92322237226052,
+     "pose error, upside-down (cm)": NaN,
+     "bone length error (cm)": 3.1692730809754965,
+     "acceleration error (m/s^2)": 17.69216023811419,
+     "below floor >2cm (% frames)": 1.3513513513513513
+    }
+   }
+  },
+  "6": {
+   "score": 13.073625886133403,
+   "mean": {
+    "frames used (%)": 100.0,
+    "hip height error (cm)": 10.5643395632383,
+    "hip height error, upside-down (cm)": 8.53665424929782,
+    "lowest joint height error (cm)": 8.989831509472088,
+    "pose error MPJPE (cm)": 29.291300027986885,
+    "pose error, upside-down (cm)": 42.711817269529284,
+    "bone length error (cm)": 3.449032443836337,
+    "acceleration error (m/s^2)": 23.348061117555247,
+    "below floor >2cm (% frames)": 0.5511361436921767
+   },
+   "per": {
+    "dev_cartwheel": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 8.914532776549496,
+     "hip height error, upside-down (cm)": 10.993224107710272,
+     "lowest joint height error (cm)": 7.386154681565926,
+     "pose error MPJPE (cm)": 35.45397720945213,
+     "pose error, upside-down (cm)": 47.014878023848794,
+     "bone length error (cm)": 3.866081874756796,
+     "acceleration error (m/s^2)": 27.020974749083862,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_backroll": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 21.363712479629054,
+     "hip height error, upside-down (cm)": 8.754567578595434,
+     "lowest joint height error (cm)": 16.214143944023856,
+     "pose error MPJPE (cm)": 28.38245489419311,
+     "pose error, upside-down (cm)": 40.70350722729464,
+     "bone length error (cm)": 3.6001550911778035,
+     "acceleration error (m/s^2)": 21.042886548335368,
+     "below floor >2cm (% frames)": 1.89873417721519
+    },
+    "dev_handstand": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 4.5377798297118686,
+     "hip height error, upside-down (cm)": 5.862171061587754,
+     "lowest joint height error (cm)": 7.680304939562031,
+     "pose error MPJPE (cm)": 35.47083855029794,
+     "pose error, upside-down (cm)": 40.417066557444414,
+     "bone length error (cm)": 3.2352614923592777,
+     "acceleration error (m/s^2)": 22.395764270120612,
+     "below floor >2cm (% frames)": 0.3058103975535168
+    },
+    "dev_jumpturn": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 7.441333167062788,
+     "hip height error, upside-down (cm)": NaN,
+     "lowest joint height error (cm)": 4.67872247273654,
+     "pose error MPJPE (cm)": 17.857929458004357,
+     "pose error, upside-down (cm)": NaN,
+     "bone length error (cm)": 3.094631317051469,
+     "acceleration error (m/s^2)": 22.93261890268115,
+     "below floor >2cm (% frames)": 0.0
+    }
+   }
+  },
+  "8": {
+   "score": 13.07472655198312,
+   "mean": {
+    "frames used (%)": 100.0,
+    "hip height error (cm)": 10.566419362591223,
+    "hip height error, upside-down (cm)": 8.569990491676704,
+    "lowest joint height error (cm)": 9.015064788030621,
+    "pose error MPJPE (cm)": 29.316017686848518,
+    "pose error, upside-down (cm)": 42.778064503121016,
+    "bone length error (cm)": 3.4014043704621244,
+    "acceleration error (m/s^2)": 30.118883345253668,
+    "below floor >2cm (% frames)": 1.5646496572056903
+   },
+   "per": {
+    "dev_cartwheel": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 8.935449908676404,
+     "hip height error, upside-down (cm)": 11.155476008675112,
+     "lowest joint height error (cm)": 7.432715947048339,
+     "pose error MPJPE (cm)": 35.49593347332008,
+     "pose error, upside-down (cm)": 47.05341621227618,
+     "bone length error (cm)": 3.7863704007505605,
+     "acceleration error (m/s^2)": 34.56311473911555,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_backroll": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 21.330622250929228,
+     "hip height error, upside-down (cm)": 8.70921102166103,
+     "lowest joint height error (cm)": 16.204351053566104,
+     "pose error MPJPE (cm)": 28.421690530004145,
+     "pose error, upside-down (cm)": 40.80672927180079,
+     "bone length error (cm)": 3.545908750641358,
+     "acceleration error (m/s^2)": 27.533712913861635,
+     "below floor >2cm (% frames)": 1.89873417721519
+    },
+    "dev_handstand": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 4.527334094292686,
+     "hip height error, upside-down (cm)": 5.845284444693968,
+     "lowest joint height error (cm)": 7.665680508280567,
+     "pose error MPJPE (cm)": 35.51961252854595,
+     "pose error, upside-down (cm)": 40.474048025286066,
+     "bone length error (cm)": 3.20621476187791,
+     "acceleration error (m/s^2)": 29.987965206080183,
+     "below floor >2cm (% frames)": 0.3058103975535168
+    },
+    "dev_jumpturn": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 7.472271196466571,
+     "hip height error, upside-down (cm)": NaN,
+     "lowest joint height error (cm)": 4.757511643227476,
+     "pose error MPJPE (cm)": 17.8268342155239,
+     "pose error, upside-down (cm)": NaN,
+     "bone length error (cm)": 3.06712356857867,
+     "acceleration error (m/s^2)": 28.390740521957312,
+     "below floor >2cm (% frames)": 4.054054054054054
+    }
+   }
+  },
+  "10": {
+   "score": 13.069851582269063,
+   "mean": {
+    "frames used (%)": 100.0,
+    "hip height error (cm)": 10.546044709042732,
+    "hip height error, upside-down (cm)": 8.520766522468314,
+    "lowest joint height error (cm)": 9.01617449435632,
+    "pose error MPJPE (cm)": 29.338683504229678,
+    "pose error, upside-down (cm)": 42.81528767641809,
+    "bone length error (cm)": 3.378503621447522,
+    "acceleration error (m/s^2)": 36.37870184194177,
+    "below floor >2cm (% frames)": 1.7228775053069563
+   },
+   "per": {
+    "dev_cartwheel": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 8.90908422196152,
+     "hip height error, upside-down (cm)": 11.067773605257674,
+     "lowest joint height error (cm)": 7.446988579939763,
+     "pose error MPJPE (cm)": 35.52299516721897,
+     "pose error, upside-down (cm)": 47.0831837750561,
+     "bone length error (cm)": 3.750163998180244,
+     "acceleration error (m/s^2)": 41.73818287106515,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_backroll": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 21.30002322046438,
+     "hip height error, upside-down (cm)": 8.650236728653159,
+     "lowest joint height error (cm)": 16.216482847125548,
+     "pose error MPJPE (cm)": 28.443427476232205,
+     "pose error, upside-down (cm)": 40.85323334955097,
+     "bone length error (cm)": 3.5259499106972485,
+     "acceleration error (m/s^2)": 33.03070822689533,
+     "below floor >2cm (% frames)": 2.5316455696202533
+    },
+    "dev_handstand": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 4.52205554625272,
+     "hip height error, upside-down (cm)": 5.84428923349411,
+     "lowest joint height error (cm)": 7.695520235410321,
+     "pose error MPJPE (cm)": 35.55761140142571,
+     "pose error, upside-down (cm)": 40.5094459046472,
+     "bone length error (cm)": 3.1747761023159273,
+     "acceleration error (m/s^2)": 37.993311924533835,
+     "below floor >2cm (% frames)": 0.3058103975535168
+    },
+    "dev_jumpturn": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 7.4530158474923125,
+     "hip height error, upside-down (cm)": NaN,
+     "lowest joint height error (cm)": 4.705706314949652,
+     "pose error MPJPE (cm)": 17.830699972041828,
+     "pose error, upside-down (cm)": NaN,
+     "bone length error (cm)": 3.063124474596667,
+     "acceleration error (m/s^2)": 32.752604345272765,
+     "below floor >2cm (% frames)": 4.054054054054054
+    }
+   }
+  }
+ },
+ "gate": {
+  "0.0": {
+   "score": 13.090567439584614,
+   "mean": {
+    "frames used (%)": 100.0,
+    "hip height error (cm)": 10.552635521263047,
+    "hip height error, upside-down (cm)": 8.07411978076235,
+    "lowest joint height error (cm)": 9.014383209116184,
+    "pose error MPJPE (cm)": 29.16299675069787,
+    "pose error, upside-down (cm)": 42.41089944692212,
+    "bone length error (cm)": 3.632254277261353,
+    "acceleration error (m/s^2)": 14.188052536775373,
+    "below floor >2cm (% frames)": 0.6756756756756757
+   },
+   "per": {
+    "dev_cartwheel": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 8.910872500437902,
+     "hip height error, upside-down (cm)": 10.287154709721902,
+     "lowest joint height error (cm)": 7.287321224590665,
+     "pose error MPJPE (cm)": 35.21567936116027,
+     "pose error, upside-down (cm)": 46.71862000629289,
+     "bone length error (cm)": 4.100828585860519,
+     "acceleration error (m/s^2)": 16.879162056839853,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_backroll": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 21.33998684016739,
+     "hip height error, upside-down (cm)": 8.0554389292318,
+     "lowest joint height error (cm)": 16.164545927630392,
+     "pose error MPJPE (cm)": 28.193554004456622,
+     "pose error, upside-down (cm)": 40.30800540417131,
+     "bone length error (cm)": 3.8421397821286565,
+     "acceleration error (m/s^2)": 12.34833600043837,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_handstand": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 4.5182008349528076,
+     "hip height error, upside-down (cm)": 5.879765703333348,
+     "lowest joint height error (cm)": 7.690273354689233,
+     "pose error MPJPE (cm)": 35.282502216874825,
+     "pose error, upside-down (cm)": 40.20607293030218,
+     "bone length error (cm)": 3.4016552593511054,
+     "acceleration error (m/s^2)": 12.475842590895388,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_jumpturn": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 7.441481909494087,
+     "hip height error, upside-down (cm)": NaN,
+     "lowest joint height error (cm)": 4.91539232955445,
+     "pose error MPJPE (cm)": 17.960251420299777,
+     "pose error, upside-down (cm)": NaN,
+     "bone length error (cm)": 3.184393481705132,
+     "acceleration error (m/s^2)": 15.04886949892788,
+     "below floor >2cm (% frames)": 2.7027027027027026
+    }
+   }
+  },
+  "0.3": {
+   "score": 13.25913209587205,
+   "mean": {
+    "frames used (%)": 100.0,
+    "hip height error (cm)": 10.855913858975985,
+    "hip height error, upside-down (cm)": 8.326974931107346,
+    "lowest joint height error (cm)": 9.385363496552989,
+    "pose error MPJPE (cm)": 29.16299675069788,
+    "pose error, upside-down (cm)": 42.41089944692212,
+    "bone length error (cm)": 3.632254277261353,
+    "acceleration error (m/s^2)": 14.188052536775373,
+    "below floor >2cm (% frames)": 0.6756756756756757
+   },
+   "per": {
+    "dev_cartwheel": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 8.910872500437902,
+     "hip height error, upside-down (cm)": 10.287154709721902,
+     "lowest joint height error (cm)": 7.287321224590665,
+     "pose error MPJPE (cm)": 35.21567936116027,
+     "pose error, upside-down (cm)": 46.71862000629289,
+     "bone length error (cm)": 4.100828585860519,
+     "acceleration error (m/s^2)": 16.879162056839853,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_backroll": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 21.9370108889931,
+     "hip height error, upside-down (cm)": 8.635314416456485,
+     "lowest joint height error (cm)": 16.910663137348003,
+     "pose error MPJPE (cm)": 28.19355400445663,
+     "pose error, upside-down (cm)": 40.30800540417131,
+     "bone length error (cm)": 3.8421397821286565,
+     "acceleration error (m/s^2)": 12.348336000438373,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_handstand": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 4.907149664160508,
+     "hip height error, upside-down (cm)": 6.058455667143654,
+     "lowest joint height error (cm)": 8.230076613841723,
+     "pose error MPJPE (cm)": 35.28250221687483,
+     "pose error, upside-down (cm)": 40.20607293030219,
+     "bone length error (cm)": 3.4016552593511045,
+     "acceleration error (m/s^2)": 12.47584259089539,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_jumpturn": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 7.668622382312427,
+     "hip height error, upside-down (cm)": NaN,
+     "lowest joint height error (cm)": 5.113393010431564,
+     "pose error MPJPE (cm)": 17.960251420299777,
+     "pose error, upside-down (cm)": NaN,
+     "bone length error (cm)": 3.1843934817051327,
+     "acceleration error (m/s^2)": 15.04886949892788,
+     "below floor >2cm (% frames)": 2.7027027027027026
+    }
+   }
+  },
+  "0.5": {
+   "score": 13.599420446877527,
+   "mean": {
+    "frames used (%)": 100.0,
+    "hip height error (cm)": 11.615413130509863,
+    "hip height error, upside-down (cm)": 8.98034890898542,
+    "lowest joint height error (cm)": 9.98701762904102,
+    "pose error MPJPE (cm)": 29.16299675069788,
+    "pose error, upside-down (cm)": 42.41089944692212,
+    "bone length error (cm)": 3.6322542772613535,
+    "acceleration error (m/s^2)": 14.188052536775377,
+    "below floor >2cm (% frames)": 0.7521282750640549
+   },
+   "per": {
+    "dev_cartwheel": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 8.590803196443723,
+     "hip height error, upside-down (cm)": 9.060602672010674,
+     "lowest joint height error (cm)": 6.56191510748204,
+     "pose error MPJPE (cm)": 35.21567936116027,
+     "pose error, upside-down (cm)": 46.71862000629289,
+     "bone length error (cm)": 4.100828585860519,
+     "acceleration error (m/s^2)": 16.879162056839856,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_backroll": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 24.12213766269317,
+     "hip height error, upside-down (cm)": 10.890996274657947,
+     "lowest joint height error (cm)": 19.16484090936282,
+     "pose error MPJPE (cm)": 28.193554004456622,
+     "pose error, upside-down (cm)": 40.30800540417131,
+     "bone length error (cm)": 3.842139782128657,
+     "acceleration error (m/s^2)": 12.348336000438374,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_handstand": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 5.786505517071848,
+     "hip height error, upside-down (cm)": 6.989447780287638,
+     "lowest joint height error (cm)": 9.186325945729463,
+     "pose error MPJPE (cm)": 35.28250221687483,
+     "pose error, upside-down (cm)": 40.20607293030219,
+     "bone length error (cm)": 3.4016552593511054,
+     "acceleration error (m/s^2)": 12.475842590895388,
+     "below floor >2cm (% frames)": 0.3058103975535168
+    },
+    "dev_jumpturn": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 7.962206145830715,
+     "hip height error, upside-down (cm)": NaN,
+     "lowest joint height error (cm)": 5.034988553589753,
+     "pose error MPJPE (cm)": 17.96025142029978,
+     "pose error, upside-down (cm)": NaN,
+     "bone length error (cm)": 3.1843934817051327,
+     "acceleration error (m/s^2)": 15.048869498927884,
+     "below floor >2cm (% frames)": 2.7027027027027026
+    }
+   }
+  }
+ },
+ "smoother": {
+  "none": {
+   "score": 13.067125720833856,
+   "mean": {
+    "frames used (%)": 100.0,
+    "hip height error (cm)": 10.536775920280643,
+    "hip height error, upside-down (cm)": 8.541520992086424,
+    "lowest joint height error (cm)": 9.031779453279249,
+    "pose error MPJPE (cm)": 29.358044488994416,
+    "pose error, upside-down (cm)": 42.83540964948613,
+    "bone length error (cm)": 3.3419030207811184,
+    "acceleration error (m/s^2)": 39.94794086871934,
+    "below floor >2cm (% frames)": 2.3985531809826317
+   },
+   "per": {
+    "dev_cartwheel": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 8.925673377575023,
+     "hip height error, upside-down (cm)": 11.11666228237303,
+     "lowest joint height error (cm)": 7.429021018740845,
+     "pose error MPJPE (cm)": 35.547338329358446,
+     "pose error, upside-down (cm)": 47.10389768814253,
+     "bone length error (cm)": 3.699441784794355,
+     "acceleration error (m/s^2)": 45.48898853041952,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_backroll": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 21.287710674266027,
+     "hip height error, upside-down (cm)": 8.665038648376179,
+     "lowest joint height error (cm)": 16.223107202945652,
+     "pose error MPJPE (cm)": 28.458974756045087,
+     "pose error, upside-down (cm)": 40.880674474766124,
+     "bone length error (cm)": 3.4715288104260242,
+     "acceleration error (m/s^2)": 36.0763733019891,
+     "below floor >2cm (% frames)": 2.5316455696202533
+    },
+    "dev_handstand": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 4.515671208088606,
+     "hip height error, upside-down (cm)": 5.842862045510061,
+     "lowest joint height error (cm)": 7.697489176516711,
+     "pose error MPJPE (cm)": 35.57655133617684,
+     "pose error, upside-down (cm)": 40.52165678554972,
+     "bone length error (cm)": 3.1573077618387324,
+     "acceleration error (m/s^2)": 42.03048110113302,
+     "below floor >2cm (% frames)": 0.3058103975535168
+    },
+    "dev_jumpturn": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 7.418048421192913,
+     "hip height error, upside-down (cm)": NaN,
+     "lowest joint height error (cm)": 4.777500414913787,
+     "pose error MPJPE (cm)": 17.849313534397282,
+     "pose error, upside-down (cm)": NaN,
+     "bone length error (cm)": 3.0393337260653617,
+     "acceleration error (m/s^2)": 36.19592054133571,
+     "below floor >2cm (% frames)": 6.756756756756757
+    }
+   }
+  },
+  "butter": {
+   "score": 13.090567439584614,
+   "mean": {
+    "frames used (%)": 100.0,
+    "hip height error (cm)": 10.552635521263047,
+    "hip height error, upside-down (cm)": 8.07411978076235,
+    "lowest joint height error (cm)": 9.014383209116184,
+    "pose error MPJPE (cm)": 29.16299675069787,
+    "pose error, upside-down (cm)": 42.41089944692212,
+    "bone length error (cm)": 3.632254277261353,
+    "acceleration error (m/s^2)": 14.188052536775373,
+    "below floor >2cm (% frames)": 0.6756756756756757
+   },
+   "per": {
+    "dev_cartwheel": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 8.910872500437902,
+     "hip height error, upside-down (cm)": 10.287154709721902,
+     "lowest joint height error (cm)": 7.287321224590665,
+     "pose error MPJPE (cm)": 35.21567936116027,
+     "pose error, upside-down (cm)": 46.71862000629289,
+     "bone length error (cm)": 4.100828585860519,
+     "acceleration error (m/s^2)": 16.879162056839853,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_backroll": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 21.33998684016739,
+     "hip height error, upside-down (cm)": 8.0554389292318,
+     "lowest joint height error (cm)": 16.164545927630392,
+     "pose error MPJPE (cm)": 28.193554004456622,
+     "pose error, upside-down (cm)": 40.30800540417131,
+     "bone length error (cm)": 3.8421397821286565,
+     "acceleration error (m/s^2)": 12.34833600043837,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_handstand": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 4.5182008349528076,
+     "hip height error, upside-down (cm)": 5.879765703333348,
+     "lowest joint height error (cm)": 7.690273354689233,
+     "pose error MPJPE (cm)": 35.282502216874825,
+     "pose error, upside-down (cm)": 40.20607293030218,
+     "bone length error (cm)": 3.4016552593511054,
+     "acceleration error (m/s^2)": 12.475842590895388,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_jumpturn": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 7.441481909494087,
+     "hip height error, upside-down (cm)": NaN,
+     "lowest joint height error (cm)": 4.91539232955445,
+     "pose error MPJPE (cm)": 17.960251420299777,
+     "pose error, upside-down (cm)": NaN,
+     "bone length error (cm)": 3.184393481705132,
+     "acceleration error (m/s^2)": 15.04886949892788,
+     "below floor >2cm (% frames)": 2.7027027027027026
+    }
+   }
+  },
+  "savgol": {
+   "score": 13.045571887813054,
+   "mean": {
+    "frames used (%)": 100.0,
+    "hip height error (cm)": 10.51547334697145,
+    "hip height error, upside-down (cm)": 8.197180401819118,
+    "lowest joint height error (cm)": 8.991851292337577,
+    "pose error MPJPE (cm)": 29.07314091021866,
+    "pose error, upside-down (cm)": 42.37762581710373,
+    "bone length error (cm)": 3.6018220017245297,
+    "acceleration error (m/s^2)": 16.474758509254485,
+    "below floor >2cm (% frames)": 0.9868087225536999
+   },
+   "per": {
+    "dev_cartwheel": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 8.875123686937515,
+     "hip height error, upside-down (cm)": 10.522917413190763,
+     "lowest joint height error (cm)": 7.313305937635755,
+     "pose error MPJPE (cm)": 35.20070767268274,
+     "pose error, upside-down (cm)": 46.73552827701591,
+     "bone length error (cm)": 4.073290218200079,
+     "acceleration error (m/s^2)": 19.47189133452136,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_backroll": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 21.40137457705328,
+     "hip height error, upside-down (cm)": 8.223371897818645,
+     "lowest joint height error (cm)": 16.231604216408815,
+     "pose error MPJPE (cm)": 28.167056622538198,
+     "pose error, upside-down (cm)": 40.21752149337899,
+     "bone length error (cm)": 3.795021326916103,
+     "acceleration error (m/s^2)": 14.400286088407764,
+     "below floor >2cm (% frames)": 0.6329113924050633
+    },
+    "dev_handstand": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 4.5230592950402215,
+     "hip height error, upside-down (cm)": 5.845251894447946,
+     "lowest joint height error (cm)": 7.6709280241320466,
+     "pose error MPJPE (cm)": 35.26899967338063,
+     "pose error, upside-down (cm)": 40.179827680916276,
+     "bone length error (cm)": 3.383070337058931,
+     "acceleration error (m/s^2)": 15.146163611739388,
+     "below floor >2cm (% frames)": 0.6116207951070336
+    },
+    "dev_jumpturn": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 7.262335828854789,
+     "hip height error, upside-down (cm)": NaN,
+     "lowest joint height error (cm)": 4.751566991173687,
+     "pose error MPJPE (cm)": 17.655799672273083,
+     "pose error, upside-down (cm)": NaN,
+     "bone length error (cm)": 3.1559061247230047,
+     "acceleration error (m/s^2)": 16.880693002349428,
+     "below floor >2cm (% frames)": 2.7027027027027026
+    }
+   }
+  },
+  "oneeuro": {
+   "score": 13.271216685127921,
+   "mean": {
+    "frames used (%)": 100.0,
+    "hip height error (cm)": 10.706362580628225,
+    "hip height error, upside-down (cm)": 9.072790617567696,
+    "lowest joint height error (cm)": 9.143769081795933,
+    "pose error MPJPE (cm)": 29.413461899195205,
+    "pose error, upside-down (cm)": 42.982301123158216,
+    "bone length error (cm)": 3.821273178892322,
+    "acceleration error (m/s^2)": 15.74065092913431,
+    "below floor >2cm (% frames)": 0.9921313718782073
+   },
+   "per": {
+    "dev_cartwheel": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 8.769849583428526,
+     "hip height error, upside-down (cm)": 10.771498939507259,
+     "lowest joint height error (cm)": 7.267402034462455,
+     "pose error MPJPE (cm)": 35.49917029621214,
+     "pose error, upside-down (cm)": 47.811610013255624,
+     "bone length error (cm)": 4.394549754837144,
+     "acceleration error (m/s^2)": 18.682958587106313,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_backroll": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 21.264267938977632,
+     "hip height error, upside-down (cm)": 10.214541196095006,
+     "lowest joint height error (cm)": 16.495270807130986,
+     "pose error MPJPE (cm)": 28.802507964214122,
+     "pose error, upside-down (cm)": 39.961980711101035,
+     "bone length error (cm)": 4.0748004826989,
+     "acceleration error (m/s^2)": 14.095569544997865,
+     "below floor >2cm (% frames)": 1.2658227848101267
+    },
+    "dev_handstand": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 4.739246364587775,
+     "hip height error, upside-down (cm)": 6.2323317171008235,
+     "lowest joint height error (cm)": 7.682811404531148,
+     "pose error MPJPE (cm)": 35.806976269290274,
+     "pose error, upside-down (cm)": 41.17331264511799,
+     "bone length error (cm)": 3.5464810524482973,
+     "acceleration error (m/s^2)": 15.42556151727006,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_jumpturn": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 8.052086435518964,
+     "hip height error, upside-down (cm)": NaN,
+     "lowest joint height error (cm)": 5.129592081059138,
+     "pose error MPJPE (cm)": 17.545193067064282,
+     "pose error, upside-down (cm)": NaN,
+     "bone length error (cm)": 3.2692614255849475,
+     "acceleration error (m/s^2)": 14.758514067162999,
+     "below floor >2cm (% frames)": 2.7027027027027026
+    }
+   }
+  }
+ },
+ "band99": {
+  "dev_cartwheel": 1.7319587628865982,
+  "dev_backroll": 1.6708860759493671,
+  "dev_handstand": 1.688073394495413,
+  "dev_jumpturn": 2.9189189189189193,
+  "acro_cartwheel": 1.5286624203821657,
+  "acro_backflip": 8.160000000000002
+ },
+ "ablation": {
+  "all steps": {
+   "score": 13.090567439584614,
+   "mean": {
+    "frames used (%)": 100.0,
+    "hip height error (cm)": 10.552635521263047,
+    "hip height error, upside-down (cm)": 8.07411978076235,
+    "lowest joint height error (cm)": 9.014383209116184,
+    "pose error MPJPE (cm)": 29.16299675069787,
+    "pose error, upside-down (cm)": 42.41089944692212,
+    "bone length error (cm)": 3.632254277261353,
+    "acceleration error (m/s^2)": 14.188052536775373,
+    "below floor >2cm (% frames)": 0.6756756756756757
+   },
+   "per": {
+    "dev_cartwheel": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 8.910872500437902,
+     "hip height error, upside-down (cm)": 10.287154709721902,
+     "lowest joint height error (cm)": 7.287321224590665,
+     "pose error MPJPE (cm)": 35.21567936116027,
+     "pose error, upside-down (cm)": 46.71862000629289,
+     "bone length error (cm)": 4.100828585860519,
+     "acceleration error (m/s^2)": 16.879162056839853,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_backroll": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 21.33998684016739,
+     "hip height error, upside-down (cm)": 8.0554389292318,
+     "lowest joint height error (cm)": 16.164545927630392,
+     "pose error MPJPE (cm)": 28.193554004456622,
+     "pose error, upside-down (cm)": 40.30800540417131,
+     "bone length error (cm)": 3.8421397821286565,
+     "acceleration error (m/s^2)": 12.34833600043837,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_handstand": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 4.5182008349528076,
+     "hip height error, upside-down (cm)": 5.879765703333348,
+     "lowest joint height error (cm)": 7.690273354689233,
+     "pose error MPJPE (cm)": 35.282502216874825,
+     "pose error, upside-down (cm)": 40.20607293030218,
+     "bone length error (cm)": 3.4016552593511054,
+     "acceleration error (m/s^2)": 12.475842590895388,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_jumpturn": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 7.441481909494087,
+     "hip height error, upside-down (cm)": NaN,
+     "lowest joint height error (cm)": 4.91539232955445,
+     "pose error MPJPE (cm)": 17.960251420299777,
+     "pose error, upside-down (cm)": NaN,
+     "bone length error (cm)": 3.184393481705132,
+     "acceleration error (m/s^2)": 15.04886949892788,
+     "below floor >2cm (% frames)": 2.7027027027027026
+    }
+   }
+  },
+  "- 180 deg pass": {
+   "score": 13.041905143945765,
+   "mean": {
+    "frames used (%)": 100.0,
+    "hip height error (cm)": 10.621626641828684,
+    "hip height error, upside-down (cm)": 9.061245637104369,
+    "lowest joint height error (cm)": 8.80111372076032,
+    "pose error MPJPE (cm)": 29.106475182899196,
+    "pose error, upside-down (cm)": 41.23900104345129,
+    "bone length error (cm)": 3.638405030294866,
+    "acceleration error (m/s^2)": 14.139146271295921,
+    "below floor >2cm (% frames)": 0.8339035237769414
+   },
+   "per": {
+    "dev_cartwheel": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 8.830760905877858,
+     "hip height error, upside-down (cm)": 10.100065894978716,
+     "lowest joint height error (cm)": 7.554774132002269,
+     "pose error MPJPE (cm)": 35.127812673589105,
+     "pose error, upside-down (cm)": 45.93313106372493,
+     "bone length error (cm)": 4.103431936199773,
+     "acceleration error (m/s^2)": 16.68279506101857,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_backroll": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 21.69788670412084,
+     "hip height error, upside-down (cm)": 11.17862879345117,
+     "lowest joint height error (cm)": 15.079790822036022,
+     "pose error MPJPE (cm)": 28.041889713530306,
+     "pose error, upside-down (cm)": 37.54392006283052,
+     "bone length error (cm)": 3.8604427959315166,
+     "acceleration error (m/s^2)": 12.344425254425584,
+     "below floor >2cm (% frames)": 0.6329113924050633
+    },
+    "dev_handstand": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 4.516377047821951,
+     "hip height error, upside-down (cm)": 5.905042222883218,
+     "lowest joint height error (cm)": 7.654497599448541,
+     "pose error MPJPE (cm)": 35.29594692417758,
+     "pose error, upside-down (cm)": 40.23995200379843,
+     "bone length error (cm)": 3.4053519073430425,
+     "acceleration error (m/s^2)": 12.48049527081165,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_jumpturn": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 7.441481909494087,
+     "hip height error, upside-down (cm)": NaN,
+     "lowest joint height error (cm)": 4.91539232955445,
+     "pose error MPJPE (cm)": 17.960251420299777,
+     "pose error, upside-down (cm)": NaN,
+     "bone length error (cm)": 3.184393481705132,
+     "acceleration error (m/s^2)": 15.04886949892788,
+     "below floor >2cm (% frames)": 2.7027027027027026
+    }
+   }
+  },
+  "- despike": {
+   "score": 13.259534108178842,
+   "mean": {
+    "frames used (%)": 100.0,
+    "hip height error (cm)": 10.600948976040426,
+    "hip height error, upside-down (cm)": 8.106757833984824,
+    "lowest joint height error (cm)": 9.07158415507097,
+    "pose error MPJPE (cm)": 29.2944875402981,
+    "pose error, upside-down (cm)": 42.61354117234621,
+    "bone length error (cm)": 4.071115761305869,
+    "acceleration error (m/s^2)": 15.950620262391766,
+    "below floor >2cm (% frames)": 0.9103561231653207
+   },
+   "per": {
+    "dev_cartwheel": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 8.875704328332631,
+     "hip height error, upside-down (cm)": 10.402738544774603,
+     "lowest joint height error (cm)": 7.407052650448843,
+     "pose error MPJPE (cm)": 35.837299458023956,
+     "pose error, upside-down (cm)": 48.7690807517162,
+     "bone length error (cm)": 5.20203527840099,
+     "acceleration error (m/s^2)": 20.267570622141147,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_backroll": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 21.614246490769904,
+     "hip height error, upside-down (cm)": 7.868578311410009,
+     "lowest joint height error (cm)": 16.20241568953433,
+     "pose error MPJPE (cm)": 27.83327513839232,
+     "pose error, upside-down (cm)": 38.54746235590309,
+     "bone length error (cm)": 4.089820969233152,
+     "acceleration error (m/s^2)": 13.868043402159602,
+     "below floor >2cm (% frames)": 0.6329113924050633
+    },
+    "dev_handstand": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 4.521656292791438,
+     "hip height error, upside-down (cm)": 6.048956645769861,
+     "lowest joint height error (cm)": 7.691891972449833,
+     "pose error MPJPE (cm)": 35.245508536250604,
+     "pose error, upside-down (cm)": 40.524080409419334,
+     "bone length error (cm)": 3.8442521100926363,
+     "acceleration error (m/s^2)": 13.442559498512388,
+     "below floor >2cm (% frames)": 0.3058103975535168
+    },
+    "dev_jumpturn": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 7.392188792267729,
+     "hip height error, upside-down (cm)": NaN,
+     "lowest joint height error (cm)": 4.98497630785088,
+     "pose error MPJPE (cm)": 18.261867028525526,
+     "pose error, upside-down (cm)": NaN,
+     "bone length error (cm)": 3.148354687496696,
+     "acceleration error (m/s^2)": 16.224307526753925,
+     "below floor >2cm (% frames)": 2.7027027027027026
+    }
+   }
+  },
+  "- bone fix": {
+   "score": 13.128272615432323,
+   "mean": {
+    "frames used (%)": 100.0,
+    "hip height error (cm)": 10.080433287247175,
+    "hip height error, upside-down (cm)": 7.717205751602159,
+    "lowest joint height error (cm)": 8.924926861459355,
+    "pose error MPJPE (cm)": 28.517698514190673,
+    "pose error, upside-down (cm)": 40.57652826755456,
+    "bone length error (cm)": 4.990031798832092,
+    "acceleration error (m/s^2)": 13.725821548559145,
+    "below floor >2cm (% frames)": 0.6756756756756757
+   },
+   "per": {
+    "dev_cartwheel": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 6.898368708253312,
+     "hip height error, upside-down (cm)": 3.8912156762951424,
+     "lowest joint height error (cm)": 6.381831538650218,
+     "pose error MPJPE (cm)": 34.99507840165202,
+     "pose error, upside-down (cm)": 46.039410287151526,
+     "bone length error (cm)": 5.553842103824668,
+     "acceleration error (m/s^2)": 16.383205117954763,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_backroll": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 22.09269667349007,
+     "hip height error, upside-down (cm)": 12.64839397180706,
+     "lowest joint height error (cm)": 17.204638770621425,
+     "pose error MPJPE (cm)": 26.691664385068997,
+     "pose error, upside-down (cm)": 36.33056834192505,
+     "bone length error (cm)": 5.877507766432662,
+     "acceleration error (m/s^2)": 11.526250494919994,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_handstand": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 4.953301262546502,
+     "hip height error, upside-down (cm)": 6.6120076067042755,
+     "lowest joint height error (cm)": 7.2390573869578505,
+     "pose error MPJPE (cm)": 34.6840608582035,
+     "pose error, upside-down (cm)": 39.3596061735871,
+     "bone length error (cm)": 4.630541836269328,
+     "acceleration error (m/s^2)": 12.099616574807676,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_jumpturn": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 6.377366504698809,
+     "hip height error, upside-down (cm)": NaN,
+     "lowest joint height error (cm)": 4.874179749607923,
+     "pose error MPJPE (cm)": 17.69999041183817,
+     "pose error, upside-down (cm)": NaN,
+     "bone length error (cm)": 3.898235488801709,
+     "acceleration error (m/s^2)": 14.894214006554146,
+     "below floor >2cm (% frames)": 2.7027027027027026
+    }
+   }
+  },
+  "- smoothing": {
+   "score": 13.067125720833856,
+   "mean": {
+    "frames used (%)": 100.0,
+    "hip height error (cm)": 10.536775920280643,
+    "hip height error, upside-down (cm)": 8.541520992086424,
+    "lowest joint height error (cm)": 9.031779453279249,
+    "pose error MPJPE (cm)": 29.358044488994416,
+    "pose error, upside-down (cm)": 42.83540964948613,
+    "bone length error (cm)": 3.3419030207811184,
+    "acceleration error (m/s^2)": 39.94794086871934,
+    "below floor >2cm (% frames)": 2.3985531809826317
+   },
+   "per": {
+    "dev_cartwheel": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 8.925673377575023,
+     "hip height error, upside-down (cm)": 11.11666228237303,
+     "lowest joint height error (cm)": 7.429021018740845,
+     "pose error MPJPE (cm)": 35.547338329358446,
+     "pose error, upside-down (cm)": 47.10389768814253,
+     "bone length error (cm)": 3.699441784794355,
+     "acceleration error (m/s^2)": 45.48898853041952,
+     "below floor >2cm (% frames)": 0.0
+    },
+    "dev_backroll": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 21.287710674266027,
+     "hip height error, upside-down (cm)": 8.665038648376179,
+     "lowest joint height error (cm)": 16.223107202945652,
+     "pose error MPJPE (cm)": 28.458974756045087,
+     "pose error, upside-down (cm)": 40.880674474766124,
+     "bone length error (cm)": 3.4715288104260242,
+     "acceleration error (m/s^2)": 36.0763733019891,
+     "below floor >2cm (% frames)": 2.5316455696202533
+    },
+    "dev_handstand": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 4.515671208088606,
+     "hip height error, upside-down (cm)": 5.842862045510061,
+     "lowest joint height error (cm)": 7.697489176516711,
+     "pose error MPJPE (cm)": 35.57655133617684,
+     "pose error, upside-down (cm)": 40.52165678554972,
+     "bone length error (cm)": 3.1573077618387324,
+     "acceleration error (m/s^2)": 42.03048110113302,
+     "below floor >2cm (% frames)": 0.3058103975535168
+    },
+    "dev_jumpturn": {
+     "frames used (%)": 100.0,
+     "hip height error (cm)": 7.418048421192913,
+     "hip height error, upside-down (cm)": NaN,
+     "lowest joint height error (cm)": 4.777500414913787,
+     "pose error MPJPE (cm)": 17.849313534397282,
+     "pose error, upside-down (cm)": NaN,
+     "bone length error (cm)": 3.0393337260653617,
+     "acceleration error (m/s^2)": 36.19592054133571,
+     "below floor >2cm (% frames)": 6.756756756756757
+    }
+   }
+  }
+ },
+ "chosen": {
+  "cutoff": 3,
+  "min_vis": 0.0
+ }
+}

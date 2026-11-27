@@ -9,3 +9,5 @@ assignment02/results/*.csv
 assignment02/ppt/~$*
 __pycache__/
 *.pyc
+assignment02/render/bvh/
+assignment02/ppt/template_src.pptx
