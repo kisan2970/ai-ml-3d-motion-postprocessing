@@ -14,7 +14,15 @@ if /i "%~1"=="viser" goto viser
 "%PY%" s4_postprocess.py    || goto fail
 "%PY%" s5_compare.py        || goto fail
 "%PY%" s6_visualize.py      || goto fail
-"%PY%" ppt\fill_template.py || goto fail
+"%PY%" s8_readme_tables.py  || goto fail
+rem slides need the course template (not redistributed): ppt\template_src.pptx or set TEMPLATE=path
+if not defined TEMPLATE set "TEMPLATE=%~dp0ppt\template_src.pptx"
+if exist "%TEMPLATE%" (
+    "%PY%" ppt\fill_template.py || goto fail
+    "%PY%" ppt\fill_template.py --en || goto fail
+) else (
+    echo [skip] slides: course template not found ^(%TEMPLATE%^) - all results, figures and README tables are done.
+)
 echo done.
 goto end
 :viser

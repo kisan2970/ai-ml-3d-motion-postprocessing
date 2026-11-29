@@ -1,18 +1,19 @@
 {
   "example_frames": {
     "upright": 40,
-    "upside_down": 94
+    "upside_down": 81
   },
   "cartwheel_pose_err_cm": {
-    "upright": 23.626476780963316,
-    "upside_down": 71.30715668391501
+    "upright": 31.56795279214614,
+    "upside_down": 77.95993821636891
   },
   "missing": {
     "acro_cartwheel": [
       0,
-      90,
-      91,
-      101
+      80,
+      87,
+      88,
+      106
     ],
     "acro_backflip": [
       28,
@@ -25,16 +26,140 @@
   "backflip_true_hip_range_cm": 74.87034201622009,
   "backflip_raw_hip_range_cm": 0.24891993962228298,
   "raw_lowest_joint_cm": {
-    "acro_cartwheel": 82.84881114959717,
+    "acro_cartwheel": 83.4652692079544,
     "acro_backflip": 84.21635031700134
   },
   "bone_cv_raw": {
-    "acro_cartwheel": 15.372472774517586,
+    "acro_cartwheel": 15.813660532343722,
     "acro_backflip": 14.221794014751085
   },
   "shin_cm": {
-    "raw_median": 39.401527806695356,
+    "raw_median": 40.038581883400155,
     "true": 45.42890726679853
   },
-  "jr_hip_range_video_cm": 20.659475394362627
+  "eval_videos": {
+    "n": 12,
+    "upside_down_frames_pct": 24.268502581755595,
+    "missing_upright_pct": 2.8067526694829756,
+    "missing_upside_pct": 26.12847222222222,
+    "lr_swapped_upright_pct": 21.144534654244577,
+    "lr_swapped_upside_pct": 50.11496843085168,
+    "bone_cv_pct": 14.283718558502898,
+    "per_clip": [
+      {
+        "clip": "acro_cartwheel",
+        "missing_upright": 1.4814814814814816,
+        "missing_upside": 13.636363636363635,
+        "pose_upside": 77.95993821636891,
+        "lr_upright": 31.57894736842105,
+        "lr_upside": 73.68421052631578,
+        "bone_cv": 15.813660532343722
+      },
+      {
+        "clip": "test_cartwheel_az45",
+        "missing_upright": 0.0,
+        "missing_upside": 18.181818181818183,
+        "pose_upside": 33.17772402442264,
+        "lr_upright": 26.666666666666668,
+        "lr_upside": 22.22222222222222,
+        "bone_cv": 17.398544277268087
+      },
+      {
+        "clip": "test_cartwheel_az90",
+        "missing_upright": 0.0,
+        "missing_upside": 18.181818181818183,
+        "pose_upside": 45.378711346103245,
+        "lr_upright": 47.40740740740741,
+        "lr_upside": 11.11111111111111,
+        "bone_cv": 23.48833601281927
+      },
+      {
+        "clip": "acro_backflip",
+        "missing_upright": 6.521739130434782,
+        "missing_upside": 50.0,
+        "pose_upside": 28.833142964999176,
+        "lr_upright": 34.883720930232556,
+        "lr_upside": 100.0,
+        "bone_cv": 14.221794014751083
+      },
+      {
+        "clip": "test_backflip_az0",
+        "missing_upright": 10.869565217391305,
+        "missing_upside": 50.0,
+        "pose_upside": 41.46141507918908,
+        "lr_upright": 0.0,
+        "lr_upside": 50.0,
+        "bone_cv": 12.994476605649535
+      },
+      {
+        "clip": "test_backflip_az45",
+        "missing_upright": 8.695652173913043,
+        "missing_upside": 50.0,
+        "pose_upside": 38.95036409135128,
+        "lr_upright": 0.0,
+        "lr_upside": 100.0,
+        "bone_cv": 14.123747524283258
+      },
+      {
+        "clip": "test_handstand_az0",
+        "missing_upright": 1.7350157728706623,
+        "missing_upside": 8.203125,
+        "pose_upside": 32.33501788540856,
+        "lr_upright": 8.828250401284109,
+        "lr_upside": 18.29787234042553,
+        "bone_cv": 17.49786666435969
+      },
+      {
+        "clip": "test_handstand_az45",
+        "missing_upright": 1.4195583596214512,
+        "missing_upside": 10.546875,
+        "pose_upside": 39.28527784791658,
+        "lr_upright": 5.4399999999999995,
+        "lr_upside": 39.737991266375545,
+        "bone_cv": 15.432289062121718
+      },
+      {
+        "clip": "test_handstand_az90",
+        "missing_upright": 1.4195583596214512,
+        "missing_upside": 16.40625,
+        "pose_upside": 53.554424560511755,
+        "lr_upright": 3.04,
+        "lr_upside": 35.981308411214954,
+        "bone_cv": 16.087313857725416
+      },
+      {
+        "clip": "test_jumpturn_az0",
+        "missing_upright": 0.0,
+        "missing_upside": NaN,
+        "pose_upside": NaN,
+        "lr_upright": 36.92307692307693,
+        "lr_upside": NaN,
+        "bone_cv": 9.562692808147755
+      },
+      {
+        "clip": "test_jumpturn_az45",
+        "missing_upright": 0.0,
+        "missing_upside": NaN,
+        "pose_upside": NaN,
+        "lr_upright": 26.153846153846157,
+        "lr_upside": NaN,
+        "bone_cv": 7.916292246334551
+      },
+      {
+        "clip": "test_jumpturn_az90",
+        "missing_upright": 1.5384615384615385,
+        "missing_upside": NaN,
+        "pose_upside": NaN,
+        "lr_upright": 32.8125,
+        "lr_upside": NaN,
+        "bone_cv": 6.867609096230696
+      }
+    ]
+  },
+  "mirror": {
+    "clips": 16,
+    "lower_when_fixed": 15,
+    "mean_gain_cm": 6.414617410659751,
+    "max_gain_cm": 16.01686820217783
+  }
 }

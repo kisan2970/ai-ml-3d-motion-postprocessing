@@ -1,12 +1,4 @@
-"""Step 2 - Problem identification on the raw BlazePose output of the final-project videos.
-
-The videos are rendered from motion capture, so every problem can be measured against the true motion.
-Figure figures/fig2_problems.png  (4 panels)
-  a) what BlazePose sees: upright frame vs upside-down frame (2D landmarks drawn on the video)
-  b) cartwheel: per-frame pose error vs ground truth, missing frames, upside-down phase
-  c) back flip: true hip height vs raw (hip-centred, no floor) -> no floor, the flight is invisible
-  d) cartwheel: limb bone lengths over time vs the true (constant) length
-"""
+"""2단계: raw 출력의 문제점 분석. 결과는 figures/fig2_problems.png, results/problems.json"""
 import json
 
 import cv2
@@ -20,8 +12,8 @@ summary = {}
 
 
 def pose_error(d):
-    """Per-frame MPJPE (cm) of the raw tracker output, one rotation for the whole clip (as in gt_metrics)."""
-    w = d["world_plain"]
+    """프레임별 raw 자세 오차 (MPJPE, cm). 클립 전체에 회전 하나만 맞춤."""
+    w = d["world_plain"] * m.MIRROR                       # 거울상 되돌림
     ok = ~np.isnan(w[:, 0, 0])
     A, B = m._hip_centred(w[ok]), m._hip_centred(d["gt"][ok])
     R = m._kabsch(A.reshape(-1, 3), B.reshape(-1, 3))
@@ -33,13 +25,13 @@ def pose_error(d):
 fig = plt.figure(figsize=(9.6, 5.8))
 gs = fig.add_gridspec(2, 2, hspace=0.5, wspace=0.25)
 
-# a) video frames with the detected 2D skeleton --------------------------------------
+# a) 영상 위에 BlazePose 2D 뼈대 그리기 (바로 선 프레임, 뒤집힌 프레임)
 ax = fig.add_subplot(gs[0, 0])
 cap = cv2.VideoCapture(str(m.ROOT / "data" / "raw_videos" / "acro_cartwheel.mp4"))
 f_up = 40
 inv_idx = np.where(cw["inverted"])[0]
 err = pose_error(cw)
-f_inv = int(inv_idx[np.nanargmax(err[inv_idx])])          # worst upside-down frame that was still "detected"
+f_inv = int(inv_idx[np.nanargmax(err[inv_idx])])          # 뒤집힌 프레임 중 오차가 가장 큰 프레임
 tiles = []
 for f in (f_up, f_inv):
     cap.set(cv2.CAP_PROP_POS_FRAMES, f)
@@ -60,7 +52,7 @@ ax.text(458, 290, f"upside-down  {err[f_inv]:.0f} cm", ha="center", fontsize=8, 
 ax.set_title("a  BlazePose on the cartwheel (red = detected)")
 summary["example_frames"] = {"upright": f_up, "upside_down": f_inv}
 
-# b) cartwheel per-frame pose error ----------------------------------------------------
+# b) 옆돌기 프레임별 자세 오차
 ax = fig.add_subplot(gs[0, 1])
 t = np.arange(len(err)) / cw["fps"]
 ax.axvspan(t[inv_idx[0]], t[inv_idx[-1]], color=FLOOR, alpha=0.35, lw=0, label="upside-down (ground truth)")
@@ -69,7 +61,7 @@ miss = np.where(np.isnan(cw["world_plain"][:, 0, 0]))[0]
 ax.scatter(t[miss], np.full(len(miss), 3), marker="x", color=BAD, s=28, zorder=4, label="no detection")
 up, dn = np.nanmean(err[~cw["inverted"]]), np.nanmean(err[cw["inverted"]])
 ax.text(t[inv_idx[-1]] + 0.1, dn, f"upside-down\nmean {dn:.0f} cm", fontsize=7.5, color=BAD, va="center")
-ax.text(4.75, 30, f"upright mean {up:.0f} cm", fontsize=7.5, color=MUTED)
+ax.text(4.95, 6, f"upright mean {up:.0f} cm", fontsize=7.5, color=MUTED)
 ax.set_xlim(0, t[-1]); ax.set_ylim(0, 110)
 ax.set_xlabel("time (s)"); ax.set_ylabel("MPJPE vs truth (cm)")
 ax.legend(loc="upper left", fontsize=7.2, ncol=1)
@@ -78,7 +70,7 @@ summary["cartwheel_pose_err_cm"] = {"upright": float(up), "upside_down": float(d
 summary["missing"] = {"acro_cartwheel": miss.tolist(),
                       "acro_backflip": np.where(np.isnan(bf["world_plain"][:, 0, 0]))[0].tolist()}
 
-# c) back flip: no floor, no flight -----------------------------------------------------
+# c) 백플립: 골반이 항상 0이라 바닥도 점프도 안 보임
 ax = fig.add_subplot(gs[1, 0])
 t = np.arange(len(bf["gt"])) / bf["fps"]
 hip = lambda a: (a[:, 23, 1] + a[:, 24, 1]) / 2
@@ -97,7 +89,7 @@ summary["backflip_raw_hip_range_cm"] = float(np.nanmax(hip(w)) * 100 - np.nanmin
 summary["raw_lowest_joint_cm"] = {n: float(-np.nanmedian(np.nanmin(d["world_plain"][:, :, 1], 1)) * 100)
                                   for n, d in (("acro_cartwheel", cw), ("acro_backflip", bf))}
 
-# d) cartwheel bone lengths vs truth ---------------------------------------------------
+# d) 옆돌기 팔다리 뼈 길이 변화 (점선 = 정답 길이)
 ax = fig.add_subplot(gs[1, 1])
 w, g = cw["world_plain"], cw["gt"]
 t = np.arange(len(w)) / cw["fps"]
@@ -112,15 +104,47 @@ ax.text(t[-1], 50, "dotted = true length", ha="right", fontsize=7.5, color=MUTED
 ax.set_xlim(0, t[-1]); ax.set_ylim(0, 75)
 ax.set_xlabel("time (s)"); ax.set_ylabel("bone length (cm)")
 ax.legend(loc="upper left", fontsize=7.2, ncol=3)
-ax.set_title(f"d  Cartwheel: bone lengths drift (CV {m.bone_cv(w):.1f} %)")
+ax.set_title(f"d  Cartwheel: bone lengths drift (CV {m.bone_cv(w):.0f} %)")
 summary["bone_cv_raw"] = {n: m.bone_cv(d["world_plain"]) for n, d in (("acro_cartwheel", cw), ("acro_backflip", bf))}
 summary["shin_cm"] = {"raw_median": float(np.nanmedian(np.linalg.norm(w[:, 27] - w[:, 25], axis=1)) * 100),
                       "true": float(np.nanmedian(np.linalg.norm(g[:, 27] - g[:, 25], axis=1)) * 100)}
-# real-video check (no ground truth): jump-rope hip bounce measured in the image
-if (m.DATA / "mixkit_725.npz").exists():
-    jr = m.load("mixkit_725")
-    root_video, _ = m.root_height_from_image(jr["image"], jr["world"], jr["fps"])
-    summary["jr_hip_range_video_cm"] = float((np.percentile(root_video, 98) - np.percentile(root_video, 2)) * 100)
+# 평가 영상 12개 전체에서 바로 선 프레임과 뒤집힌 프레임 비교
+rows = []
+for n in m.TEST:
+    if not (m.DATA / f"{n}.npz").exists():
+        continue
+    d = m.load(n)
+    raw, kept = m.provided_input(d["world_plain"])
+    g = m.gt_metrics(raw, d, kept)
+    inv = d["inverted"]
+    rows.append(dict(clip=n, missing_upright=float(np.isnan(d["world_plain"][~inv, 0, 0]).mean() * 100),
+                     missing_upside=float(np.isnan(d["world_plain"][inv, 0, 0]).mean() * 100) if inv.any() else np.nan,
+                     pose_upside=g["pose error, upside-down (cm)"],
+                     lr_upright=g["left/right swapped, upright (% frames)"],
+                     lr_upside=g["left/right swapped, upside-down (% frames)"],
+                     bone_cv=m.bone_cv(raw)))
+mean = lambda k: float(np.nanmean([r[k] for r in rows]))
+inv_all = np.concatenate([m.load(n)["inverted"] for n in m.TEST if (m.DATA / f"{n}.npz").exists()])
+summary["eval_videos"] = {"n": len(rows), "upside_down_frames_pct": float(inv_all.mean() * 100),
+                          "missing_upright_pct": mean("missing_upright"), "missing_upside_pct": mean("missing_upside"),
+                          "lr_swapped_upright_pct": mean("lr_upright"), "lr_swapped_upside_pct": mean("lr_upside"),
+                          "bone_cv_pct": mean("bone_cv"), "per_clip": rows}
+
+# 거울상 확인: z를 뒤집었을 때와 안 뒤집었을 때 자세 오차 비교
+mir = []
+for n in m.TEST + list(m.DEV):
+    if not (m.DATA / f"{n}.npz").exists():
+        continue
+    d = m.load(n)
+    raw, kept = m.provided_input(d["world_plain"])
+    fixed = m.gt_metrics(raw, d, kept)["pose error MPJPE (cm)"]
+    keep = m.MIRROR.copy()
+    m.MIRROR[:] = 1.0  # 잠깐 거울상 보정을 끄고 계산
+    as_is = m.gt_metrics(raw, d, kept)["pose error MPJPE (cm)"]
+    m.MIRROR[:] = keep
+    mir.append(as_is - fixed)
+summary["mirror"] = {"clips": len(mir), "lower_when_fixed": int(sum(v > 0 for v in mir)),
+                     "mean_gain_cm": float(np.mean(mir)), "max_gain_cm": float(np.max(mir))}
 
 save(fig, "fig2_problems.png")
 json.dump(summary, open(m.RESULTS / "problems.json", "w"), indent=2)

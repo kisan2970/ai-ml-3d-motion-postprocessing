@@ -1,8 +1,4 @@
-"""Step 5 - Results & analysis figures.
-
-figures/fig3_tuning.png   : how the parameters were chosen on the DEV clips (cutoff sweep, gate, step ablation)
-figures/fig4_results.png  : report videos, raw vs provided vs ours against the motion-capture ground truth
-"""
+"""5단계: 결과 그림. figures/fig3_tuning.png, figures/fig4_results.png"""
 import json
 
 import numpy as np
@@ -15,8 +11,9 @@ met = json.load(open(R / "metrics.json"))
 tun = json.load(open(R / "tuning.json"))
 ch = tun["chosen"]
 
-# =============================================================================== fig 3: tuning on DEV
+# 그림 3: DEV에서 파라미터 고른 과정
 fig, axs = plt.subplots(1, 3, figsize=(9.6, 2.9), gridspec_kw=dict(wspace=0.55, width_ratios=[1.15, 0.8, 1.15]))
+# a) 차단 주파수별 가속도 오차(파랑)와 자세 오차(주황)
 ax = axs[0]
 cs = sorted(tun["cutoff"], key=float)
 x = [float(c) for c in cs]
@@ -40,6 +37,7 @@ ax.set_xlabel("Butterworth cutoff (Hz)"); ax.set_ylabel("accel. error (m/s²)", 
 ax2.set_ylabel("pose error (cm)", color=PROV)
 ax.set_title("a  Smoothing cutoff")
 
+# b) visibility 게이트별 높이 오차
 ax = axs[1]
 gs = sorted(tun["gate"], key=float)
 hip = [tun["gate"][g]["mean"]["hip height error (cm)"] for g in gs]
@@ -53,24 +51,28 @@ ax.set_ylim(0, max(hip) * 1.35)
 ax.legend(fontsize=7, loc="upper left", ncol=2)
 ax.set_title("b  Ground: visibility gate")
 
+# c) 단계를 뺐을 때 오차가 몇 % 늘어나는지
 ax = axs[2]
 ab = {k: v["mean"] for k, v in tun["ablation"].items()}
-rows = [("180° pass", "- 180 deg pass", "hip height error, upside-down (cm)", "hip err. upside-down"),
+rows = [("2nd detection", "- second pass", "hip height error, upside-down (cm)", "hip err. upside-down"),
         ("despike", "- despike", "acceleration error (m/s^2)", "accel. error"),
         ("bone fix", "- bone fix", "bone length error (cm)", "bone length error"),
-        ("smoothing", "- smoothing", "acceleration error (m/s^2)", "accel. error")]
+        ("smoothing", "- smoothing", "acceleration error (m/s^2)", "accel. error"),
+        ("image clearance", "- image clearance", "hip height error, upside-down (cm)", "hip err. upside-down")]
+chs = []
 for i, (lab, key, met_, mlab) in enumerate(rows):
     full, wo = ab["all steps"][met_], ab[key][met_]
     ch_ = (wo / full - 1) * 100
+    chs.append(ch_)
     ax.barh(i, ch_, color=OURS if ch_ > 0 else BAD, height=0.55)
-    ax.text(ch_ + 4, i, f"+{ch_:.0f} %  {mlab}" if ch_ > 0 else f"{ch_:.0f} %", va="center", fontsize=7.5)
+    ax.text(max(ch_, 0) + 4, i, f"{ch_:+.0f} %  {mlab}", va="center", fontsize=7.5)
 ax.set_yticks(range(len(rows)), [r[0] for r in rows]); ax.invert_yaxis()
-ax.set_xlim(0, 260)
+ax.set_xlim(min(0, min(chs) * 1.2), max(chs) * 1.55)
 ax.set_xlabel("error increase when the step is removed (%)")
 ax.set_title("c  What each step is for")
 save(fig, "fig3_tuning.png")
 
-# =============================================================================== fig 4: report videos vs truth
+# 그림 4: 보고서 영상 두 개의 골반 높이 (정답, 수업 방법, 개선 방법)
 fig, axs = plt.subplots(1, 2, figsize=(9.6, 2.9), gridspec_kw=dict(wspace=0.22))
 for ax, n in zip(axs, m.VIDEOS):
     d = m.load(n)
@@ -83,12 +85,13 @@ for ax, n in zip(axs, m.VIDEOS):
     kept = np.load(R / f"{n}_ours_stages.npz")["kept"]
     ours = np.load(R / f"{n}_ours.npy")
     ax.plot(t, hip(d["gt"]) * 100, color=INK, lw=2.2, label="ground truth")
+    # 수업 방법은 놓친 프레임이 비어 있음
     pv = np.full(len(t), np.nan); pv[kept] = hip(prov)
     ax.plot(t, pv * 100, color=PROV, lw=1.4, label="provided")
-    ax.plot(t, hip(ours) * 100, color=OURS, lw=1.6, label="ours")
+    ax.plot(t, hip(ours) * 100, color=OURS, lw=1.6, label="improved")
     g = met[n]["gt"]
-    ax.set_title(f"{'ab'[list(m.VIDEOS).index(n)]}  {m.VIDEOS[n]}: hip height (error provided "
-                 f"{g['provided']['hip height error (cm)']:.0f} → ours {g['ours']['hip height error (cm)']:.0f} cm)")
+    ax.set_title(f"{'ab'[list(m.VIDEOS).index(n)]}  {m.VIDEOS[n]} hip height: error "
+                 f"{g['provided']['hip height error (cm)']:.0f} → {g['ours']['hip height error (cm)']:.0f} cm")
     ax.set_xlabel("time (s)"); ax.set_ylabel("hip height (cm)")
     ax.set_xlim(0, t[-1]); ax.set_ylim(0, 150)
     ax.legend(loc="upper left", fontsize=7.2, ncol=3)
