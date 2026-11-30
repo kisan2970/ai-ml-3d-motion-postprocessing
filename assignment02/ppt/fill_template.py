@@ -188,19 +188,20 @@ LX, LW = 0.5, 4.5
 heading(s2, LX, 1.38, LW, "01", "Data Acquisition")
 # 왜 곡예 영상을 골랐는지
 text(s2, LX, 1.72, LW, 0.55, [[(L("왜 곡예인가  ", "Why acrobatics  "), {"bold": True, "color": BLUE}),
-                              (L("기말 프로젝트는 곡예 동작 분류이고 입력이 BlazePose 키포인트다. 곡예는 뒤집히고 공중에 떠서 "
-                                 "수업 방법의 '발 = 바닥' 가정이 가장 먼저 깨진다. 그래서 기말 입력을 정답과 비교해 확인하고 "
-                                 "고치는 것이 목표다.",
-                                 "the final project classifies acrobatic moves from BlazePose keypoints. Acrobatics turn "
-                                 "upside-down and leave the ground, where the provided 'feet = floor' assumption breaks first, "
-                                 "so the goal is to check and fix that input against ground truth."), {})]],
+                              (L("기말 프로젝트는 가상 영상(모션캡처 렌더링)으로 학습한 곡예 분류기가 실제 영상에서도 "
+                                 "통하는지 보는 sim-to-real 실험이다. 그래서 같은 영상의 BlazePose 출력을 가상은 정답 3D와, "
+                                 "실제는 같은 문제가 있는지 비교한다. 곡예는 뒤집혀서 '발 = 바닥' 가정이 먼저 깨진다.",
+                                 "the final project trains an acrobatics classifier on rendered videos and tests it on real "
+                                 "people (sim-to-real). Here the same videos' BlazePose output is checked: rendered against "
+                                 "true 3D, real for the same problems. Flips break the 'feet = floor' assumption "
+                                 "first."), {})]],
      size=9.5, space=0)
 # 영상 썸네일 4장
 for i, (n, fr, lab) in enumerate([("acro_cartwheel", 0.56, L("옆돌기 (가상)", "Cartwheel (sim)")),
                                    ("acro_backflip", 0.64, L("백플립 (가상)", "Back flip (sim)")),
                                    ("real_cartwheel", 0.5, L("옆돌기 (실제)", "Cartwheel (real)")),
                                    ("real_handstand", 0.8, L("물구나무 (실제)", "Handstand (real)"))]):
-    picture(s2, thumb(n, fr), LX + i * 1.13, 2.4, h=0.88, name=f"thumb_{n}")
+    picture(s2, thumb(n, fr), LX + i * 1.13, 2.48, h=0.82, name=f"thumb_{n}")
     text(s2, LX + i * 1.13, 3.3, 1.1, 0.2, [lab], size=8.5, color=MUTED, space=0)
 # 데이터 구성, BlazePose 설정
 text(s2, LX, 3.55, LW, 0.95, [
