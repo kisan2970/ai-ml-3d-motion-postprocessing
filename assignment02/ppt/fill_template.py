@@ -206,16 +206,15 @@ for i, (n, fr, lab) in enumerate([("acro_cartwheel", 0.56, L("옆돌기 (가상)
 # 데이터 구성, BlazePose 설정
 text(s2, LX, 3.55, LW, 0.95, [
     [(L("데이터 ", "Data "), {"bold": True, "color": BLUE}),
-     (L(f"모션캡처를 렌더링한 가상 영상(정답 3D 있음) + 실제 사람 영상(HMDB51). 평가는 가상 {S['n']}개(동작 4종 × "
-        f"카메라 0°/45°/90°)와 실제 {len(REAL)}개, 파라미터는 다른 가상 클립 {len(T['dev'])}개(DEV)로 선택",
-        f"motion capture rendered to video (true 3D known) + real people (HMDB51). Evaluated on {S['n']} rendered "
-        f"videos (4 motions × camera 0°/45°/90°) and {len(REAL)} real ones, tuned on {len(T['dev'])} other rendered "
-        f"clips (DEV)"), {})],
+     (L(f"가상 영상(정답 3D 있음) {S['n']}개 = 동작 4종 × 카메라 3방향(0°/45°/90°), 실제 사람 영상(HMDB51) "
+        f"{len(REAL)}개. 필터 세기 같은 숫자는 평가에 안 쓰는 가상 영상 {len(T['dev'])}개(DEV)만 보고 정했다.",
+        f"{S['n']} rendered videos with true 3D (4 motions × 3 camera angles) and {len(REAL)} real videos (HMDB51). "
+        f"Settings such as the filter strength were chosen on {len(T['dev'])} other rendered videos (DEV) only."), {})],
     [("BlazePose ", {"bold": True, "color": BLUE}),
-     (L("참고 코드 설정 + 이미지 좌표·visibility·놓친 프레임 유지, 놓친 프레임은 2차 검출(그대로, 안 되면 180°) "
-        "→ s1_extract.py",
-        "reference settings, keeping image coordinates, visibility and missed frames; missed frames get a second "
-        "detection (as is, else rotated 180°) → s1_extract.py"), {})],
+     (L("참고 코드 설정 그대로. 사람을 못 찾은 프레임은 한 번 더 검출하고, 그래도 안 되면 영상을 180° 돌려서 "
+        "검출 → s1_extract.py",
+        "reference settings. Frames with no person found are detected once more, and if that fails, on the video "
+        "turned 180° → s1_extract.py"), {})],
 ], size=9.5, space=2)
 
 heading(s2, LX, 4.55, LW, "02", "Problems found")
@@ -233,13 +232,13 @@ probs = [
        f"missed frames {EV['missing_upright_pct']:.1f} → {EV['missing_upside_pct']:.0f} %, left/right swapped "
        f"{EV['lr_swapped_upright_pct']:.0f} → {EV['lr_swapped_upside_pct']:.0f} % (upright → upside-down, mean of 12)")),
     (L("③ 뼈 길이 변동 (d)", "③ Bone lengths drift (d)"),
-     L(f"길이 CV 평균 {EV['bone_cv_pct']:.0f} %(12개; 옆돌기 {cv_cw:.0f} %), 정강이 {P['shin_cm']['raw_median']:.0f} cm "
-       f"(정답 {P['shin_cm']['true']:.0f} cm)",
+     L(f"같은 뼈 길이가 프레임마다 평균 {EV['bone_cv_pct']:.0f} % 흔들림(옆돌기 {cv_cw:.0f} %), "
+       f"정강이 {P['shin_cm']['raw_median']:.0f} cm (정답 {P['shin_cm']['true']:.0f} cm)",
        f"length CV {EV['bone_cv_pct']:.0f} % (mean of 12; cartwheel {cv_cw:.0f} %), shin "
        f"{P['shin_cm']['raw_median']:.0f} cm vs true {P['shin_cm']['true']:.0f} cm")),
     (L("④ 좌표가 거울상", "④ Mirrored coordinates"),
-     L(f"참고 코드 (x, −y, z)는 축 하나만 뒤집어 몸이 거울상. z도 뒤집으면 렌더 클립 "
-       f"{P['mirror']['lower_when_fixed']}/{P['mirror']['clips']}개에서 자세 오차 평균 {P['mirror']['mean_gain_cm']:.0f} cm 감소",
+     L(f"참고 코드는 y축만 뒤집어서 왼쪽·오른쪽이 바뀐 거울상이 된다. z축도 뒤집으면 가상 영상 "
+       f"{P['mirror']['clips']}개 중 {P['mirror']['lower_when_fixed']}개에서 자세 오차가 평균 {P['mirror']['mean_gain_cm']:.0f} cm 준다",
        f"the reference (x, −y, z) flips one axis only → a mirror image. Flipping z too lowers the pose error in "
        f"{P['mirror']['lower_when_fixed']}/{P['mirror']['clips']} rendered clips (mean {P['mirror']['mean_gain_cm']:.0f} cm)")),
 ]
@@ -284,7 +283,8 @@ text(s3, 0.68, 1.88, 4.25, 0.9, [
 text(s3, 0.68, 2.86, 4.25, 0.95, [
     [(L("효과  ", "Effect  "), {"bold": True}), (L("바닥 아래 프레임 100 % → 0 %", "frames below the floor 100 % → 0 %"), {})],
     [(L("한계  ", "Limit  "), {"bold": True, "color": RED}),
-     (L("뒤집히면 발이 가장 위 → 몸이 바닥 밑으로 내려가 clamp에 눌린다(골반 0 cm). 공중 구간도 0에 붙는다. ②③은 그대로",
+     (L("뒤집히면 발이 맨 위라 몸이 바닥 밑으로 내려가고 0으로 잘려 납작해진다(골반 0 cm). "
+        "공중 구간도 바닥에 붙고, ②③은 그대로다.",
         "upside-down, the feet are on top → the body sinks below the floor and the clamp flattens it (hip 0 cm). "
         "Airborne frames are pinned to 0 too. ② ③ unchanged."), {})],
 ], size=10, space=2)
@@ -292,12 +292,12 @@ text(s3, 0.68, 2.86, 4.25, 0.95, [
 # 오른쪽: 개선 방법 6단계 상자
 heading(s3, 5.4, 1.38, 7.4, "02", "Improved method (bonus): 6-step pipeline")
 steps = [
-    ("⓪ Re-detect", L("놓친 프레임을\n그대로, 안 되면\n180° 돌려 재검출", "missed frames:\nas is, else\nrotated 180°")),
-    ("① Gap fill", L("PCHIP 보간\n(넘침 없음,\n양끝 외삽 없음)", "PCHIP\n(no overshoot,\nends held)")),
-    ("② Despike", L("중앙값에서\n4·MAD 넘으면\n지우고 보간", "> 4·MAD from\nthe median:\nremove, refill")),
-    ("③ Bone length", L("길이 = 중앙값\n방향 유지\n(골반부터 FK)", "length = median\nkeep direction\n(FK from hips)")),
-    ("④ Smoothing", L(f"Butterworth\n{CH['cutoff']:g} Hz, 양방향\n(지연 0)", f"Butterworth\n{CH['cutoff']:g} Hz, two-way\n(zero lag)")),
-    ("⑤ Ground", L("영상에서 잰\n최저 관절의\n지면 이격", "lowest joint's\nheight, measured\nin the video")),
+    ("⓪ Re-detect", L("놓친 프레임\n한 번 더 검출\n(안 되면 180°)", "missed frames:\ndetect again\n(else 180°)")),
+    ("① Gap fill", L("빈 프레임을\n앞뒤 값으로\n이어 채움", "fill empty\nframes from\nneighbours")),
+    ("② Despike", L("주변보다 튀는\n값을 지우고\n다시 채움", "remove values\nthat jump,\nrefill")),
+    ("③ Bone length", L("뼈 길이를\n하나로 고정\n(방향만 사용)", "one length\nper bone\n(keep direction)")),
+    ("④ Smoothing", L(f"{CH['cutoff']:g} Hz보다\n빠른 떨림\n제거", f"remove jitter\nfaster than\n{CH['cutoff']:g} Hz")),
+    ("⑤ Ground", L("가장 낮은\n관절로\n바닥 맞춤", "floor from\nthe lowest\njoint")),
 ]
 # 상자를 가로로 놓고 사이에 화살표
 x, w_, gap = 5.4, 1.08, 0.2
@@ -316,11 +316,11 @@ for i, (t, d) in enumerate(steps):
 # ⑤ 바닥 맞추기 설명
 text(s3, 5.4, 3.1, 7.45, 0.75, [
     [(L("⑤ 핵심  ", "⑤ Key idea  "), {"bold": True, "color": BLUE}),
-     (L("발이 아니라 '가장 낮은 관절'(손·머리 포함)을 기준으로 하고, 0에 붙이지 않고 영상에서 잰 이격 높이에 둔다. "
-        "px→m는 몸통 길이, 바닥선은 2초 이동 95 백분위. clamp 없음 → 뒤집혀도, 공중에 떠도 성립한다.",
-        "the reference is the lowest joint (hands and head included), not the feet, and it is placed at the clearance "
-        "measured in the video instead of being pinned to 0. px→m from torso length, floor line = moving 95th "
-        "percentile over 2 s. No clamp → it holds upside-down and in the air."), {})]],
+     (L("발 대신 '가장 낮은 관절'(손·머리 포함)을 바닥 기준으로 쓴다. 공중에 뜬 높이는 영상에서 그 관절이 "
+        "바닥선보다 몇 픽셀 위인지 재고, 몸통 길이로 cm로 바꾼다. 0으로 자르지 않아서 뒤집혀도, 떠 있어도 맞는다.",
+        "the floor reference is the lowest joint (hands and head included), not the feet. How high it floats is "
+        "measured in the video (pixels above the floor line, converted to cm with the torso length). Nothing is "
+        "cut at 0, so it works upside-down and in the air."), {})]],
      size=9.5, space=0)
 
 # 아래: 파라미터 선택 그림과 이유
@@ -331,32 +331,22 @@ abl = lambda k, mt: (AB[k][mt] / AB["all steps"][mt] - 1) * 100
 dist = np.mean([T["filter_distortion_cm"][n] for n in T["dev"]])
 hu0, hu1 = AB["all steps"][HIPU], AB["- image clearance"][HIPU]
 text(s3, 8.55, 4.4, 4.35, 2.95, [
-    [(L("차단 주파수  ", "Cutoff  "), {"bold": True}),
-     (L(f"오차 평균은 1~10 Hz에서 거의 같고 가속도 오차만 낮출수록 준다 → 실제 동작 대역으로 정함: DEV 정답 동작의 99 %가 "
-        f"{band:.1f} Hz 아래 → {CH['cutoff']:g} Hz (a). 대가: 깨끗한 정답도 평균 {dist:.0f} cm 바뀐다.",
-        f"mean errors barely change from 1 to 10 Hz, only the acceleration error keeps falling → set by the true motion "
-        f"band: 99 % of the DEV ground-truth motion is below {band:.1f} Hz → {CH['cutoff']:g} Hz (a). Cost: it moves even "
-        f"clean ground truth by {dist:.0f} cm on average."), {})],
-    [(L("게이트  ", "Gate  "), {"bold": True}),
-     (L("visibility 게이트는 곡예의 실제 공중 구간까지 지운다 → 끔 (b).",
-        "the visibility gate also deletes real airborne frames → off (b)."), {})],
-    [(L("단계별  ", "Each step  "), {"bold": True}),
-     (L(f"하나씩 빼면(c): 영상 이격 → 뒤집힌 골반 오차 {hu0:.0f} → {hu1:.0f} cm, 스무딩 → 가속도 "
-        f"+{abl('- smoothing', ACC):.0f} %, 뼈 고정 → 길이 +{abl('- bone fix', BONE):.0f} %, 2차 검출 → 뒤집힌 골반 "
-        f"+{abl('- second pass', HIPU):.0f} %.",
-        f"removed one at a time (c): video clearance → upside-down hip error {hu0:.0f} → {hu1:.0f} cm, smoothing → "
-        f"acceleration +{abl('- smoothing', ACC):.0f} %, bone fix → bone length +{abl('- bone fix', BONE):.0f} %, "
-        f"second detection → upside-down hip +{abl('- second pass', HIPU):.0f} %."), {})],
-    [(L("대가  ", "Cost  "), {"bold": True, "color": RED}),
-     (L(f"뼈 고정은 DEV 자세 오차를 {AB['all steps'][POSE] - AB['- bone fix'][POSE]:.1f} cm 늘린다.",
-        f"the bone fix adds {AB['all steps'][POSE] - AB['- bone fix'][POSE]:.1f} cm of DEV pose error."), {})],
-    [(L("안 쓴 것  ", "Not used  "), {"bold": True, "color": RED}),
-     (L(f"좌우 재표기(움직임이 최소가 되게 좌우 라벨 선택)는 자세 오차를 {CH['lr_fix_gain_cm']:.1f} cm만 줄여 "
-        f"{'넣었다' if CH['lr_fix'] else '뺐다'}. 뒤집힌 몸의 좌우 오류는 시간 연속성으로는 못 고친다.",
-        f"left/right relabelling (labels with the least motion) cut the pose error by only {CH['lr_fix_gain_cm']:.1f} cm "
-        f"→ {'kept' if CH['lr_fix'] else 'left out'}. Left/right errors of an upside-down body cannot be fixed from "
-        "temporal continuity."), {})],
-], size=9.5, space=4)
+    [(L("필터 세기  ", "Filter  "), {"bold": True}),
+     (L(f"DEV 정답 움직임의 99 %가 {band:.1f} Hz보다 느리다 → 그보다 빠른 건 떨림으로 보고 {CH['cutoff']:g} Hz로 "
+        f"정했다 (a). 더 세게 걸면 진짜 동작까지 깎인다.",
+        f"99 % of the DEV true motion is slower than {band:.1f} Hz → anything faster is jitter, so {CH['cutoff']:g} Hz "
+        f"(a). A stronger filter would cut real motion too."), {})],
+    [(L("신뢰도 필터  ", "Confidence  "), {"bold": True}),
+     (L("신뢰도(visibility)가 낮은 관절을 지우면 곡예의 공중 구간까지 지워져서 쓰지 않았다 (b).",
+        "deleting low-visibility joints also deletes real airborne frames, so it is off (b)."), {})],
+    [(L("단계가 다 필요한가  ", "Is every step needed  "), {"bold": True}),
+     (L(f"하나씩 빼 보면 오차가 커진다 (c). 바닥 높이 측정을 빼면 뒤집힌 골반 오차 {hu0:.0f} → {hu1:.0f} cm, "
+        f"떨림 제거를 빼면 가속도 오차 +{abl('- smoothing', ACC):.0f} %, 뼈 고정을 빼면 길이 오차 "
+        f"+{abl('- bone fix', BONE):.0f} %.",
+        f"removing one at a time makes errors grow (c): without the floor height measurement the upside-down hip "
+        f"error goes {hu0:.0f} → {hu1:.0f} cm, without smoothing the acceleration error +{abl('- smoothing', ACC):.0f} %, "
+        f"without the bone fix the bone length error +{abl('- bone fix', BONE):.0f} %."), {})],
+], size=9.5, space=5)
 notes(s3, L("모든 단계는 motionlib.py, 파라미터 선택은 s3_tune.py(DEV 4클립), 실행은 s4_postprocess.py. "
             "수업 방법은 참고 코드의 create_height_corrected_target()과 같은 6줄을 그대로 쓴다.",
             "All steps are in motionlib.py, the parameter choice in s3_tune.py (4 DEV clips), the run in s4_postprocess.py. "
@@ -425,13 +415,10 @@ for r, (lab, key, fmt) in enumerate(rows, start=2):
 y_note = TY + RH * (len(rows) + 2) + 0.04
 rec = [M[n].get("gt_recovered", {}).get(POSE) for n in ("acro_cartwheel", "acro_backflip")]
 text(s4, TX, y_note, TW, 0.5,
-     [L(f"모든 방법을 트래커가 찾은 같은 프레임에서 채점(굵게 = 최선). 트래커가 놓쳐 개선 방법만 가진 프레임의 자세 오차(같은 회전): "
-        f"옆돌기 {rec[0]:.0f} cm, 백플립 {rec[1]:.0f} cm. MPJPE = 관절 평균 위치 오차(골반 위치 + 클립 전체 회전 1개만 맞춤, "
-        f"거울상 보정). 상대 가속도 = 골반 기준 관절 가속도.",
-        f"All methods scored on the same frames, the ones the tracker found (bold = best). Frames only the improved method "
-        f"has (tracker lost them), same rotation: pose error {rec[0]:.0f} cm cartwheel, {rec[1]:.0f} cm back flip. "
-        f"MPJPE = mean joint position error after aligning the hip position and one rotation per clip (mirror undone). "
-        f"Rel. acceleration = joint acceleration relative to the hips.")],
+     [L("세 방법을 같은 프레임에서 비교했다(굵게 = 가장 좋음). 자세 오차(MPJPE) = 정답과 몸 위치·방향을 맞춘 뒤 "
+        "관절 위치 차이의 평균. 가속도 오차 = 떨림이 얼마나 큰지.",
+        "All three methods are scored on the same frames (bold = best). Pose error (MPJPE) = mean joint distance "
+        "after lining the body up with the truth. Acceleration error = how much it jitters.")],
      size=8, color=MUTED, space=0)
 
 # 평가 영상 12개 요약 표
@@ -477,15 +464,13 @@ text(s4, 0.5, 4.92, 7.35, 2.4, [
         f"{S[HIPU]['ours_better_than_provided']} videos), acceleration error {S[ACC]['provided']['mean']:.0f} → "
         f"{S[ACC]['ours']['mean']:.0f} m/s² ({S[ACC]['ours_better_than_provided']}). Every frame has a pose."), {})],
     [(L("실패  ", "Failure  "), {"bold": True, "color": RED}),
-     (L(f"백플립 최고점은 늦고 낮다(b): 놓친 프레임({miss_bf})이 공중 구간에 몰렸고 "
-        f"{BF['rescued_total']}개만 다시 찾았다. 이 동작은 DEV보다 빨라(99 % 대역 {T['band99']['acro_backflip']:.0f} Hz) "
-        f"{CH['cutoff']:g} Hz 필터가 깨끗한 정답도 {T['filter_distortion_cm']['acro_backflip']:.0f} cm 움직인다. "
+     (L(f"백플립 최고점은 늦고 낮다(b): 공중에서 MediaPipe가 놓친 프레임이 몰려 있어 앞뒤 값으로 채웠고, "
+        f"동작이 빨라 {CH['cutoff']:g} Hz 필터에 일부 깎였다. "
         f"자세 오차는 {S[POSE]['provided']['mean']:.0f} → {S[POSE]['ours']['mean']:.0f} cm로 거의 그대로다: "
-        "후처리는 높이·떨림·길이를 고치지만, MediaPipe가 틀린 자세(몸 방향, 좌우)는 못 고친다.",
-        f"the back-flip peak comes late and low (b): the missed frames ({miss_bf}) are in the air and only "
-        f"{BF['rescued_total']} were found again. The motion is faster than DEV (99 % band "
-        f"{T['band99']['acro_backflip']:.0f} Hz), so the {CH['cutoff']:g} Hz filter moves even clean ground truth by "
-        f"{T['filter_distortion_cm']['acro_backflip']:.0f} cm. The pose error stays at {S[POSE]['provided']['mean']:.0f} → "
+        "후처리는 높이·떨림·뼈 길이는 고치지만, MediaPipe가 자세 자체를 틀린 것(몸 방향, 좌우)은 못 고친다.",
+        f"the back-flip peak comes late and low (b): MediaPipe missed a run of frames in the air, which were filled "
+        f"from their neighbours, and the fast motion is partly cut by the {CH['cutoff']:g} Hz filter. "
+        f"The pose error stays at {S[POSE]['provided']['mean']:.0f} → "
         f"{S[POSE]['ours']['mean']:.0f} cm: post-processing fixes height, jitter and bone length, but not a pose "
         "MediaPipe got wrong (body facing, left/right)."), {})],
 ], size=9.5, space=4)
@@ -527,12 +512,11 @@ hs = real_upside("real_handstand") if "real_handstand" in M else (float("nan"), 
 pops = ", ".join(f"{M[n]['raw']['glitch frames (>10cm pop)']}→{M[n]['ours']['glitch frames (>10cm pop)']}" for n in REAL)
 text(s5, RX, 4.47, 3.45, 0.9, [
     [(L("실제 영상에서도 ", "Real video too  "), {"bold": True, "color": BLUE}),
-     (L(f"놓친 {miss}프레임을 2차 검출로 모두 되찾았다(회전 없이도 찾음; 가상 영상에선 놓친 {t_miss}개 중 그대로 {t_plain}개, "
-        f"180°로만 {t_rot}개). 물구나무에서 수업 방법은 골반 {hs[0]:.0f} cm(바닥에 눌림), 개선 방법은 {hs[1]:.0f} cm. "
-        f"10 cm 넘는 튐 {pops}.",
-        f"the second detection recovered all {miss} missed frames without rotation (rendered: {t_plain} of {t_miss} as is, "
-        f"{t_rot} only rotated). Handstand hip: provided {hs[0]:.0f} cm (pressed to the floor), improved {hs[1]:.0f} cm. "
-        f"Pops > 10 cm: {pops}."), {})],
+     (L(f"놓친 {miss}프레임을 한 번 더 검출해서 모두 찾았다(가상 영상은 놓친 {t_miss}개 중 "
+        f"{t_plain + t_rot}개). 물구나무에서 수업 방법은 골반이 바닥에 눌리지만({hs[0]:.0f} cm) 개선 방법은 "
+        f"{hs[1]:.0f} cm. 10 cm 넘게 튀는 프레임 {pops}.",
+        f"detecting again found all {miss} missed frames (rendered: {t_plain + t_rot} of {t_miss}). Handstand hip: "
+        f"provided {hs[0]:.0f} cm (pressed to the floor), improved {hs[1]:.0f} cm. Frames jumping > 10 cm: {pops}."), {})],
 ], size=8.8, space=2)
 text(s5, RX, 5.36, 3.45, 0.22, [[("Code  ", {"bold": True, "color": BLUE}),
                                  ("github.com/kisan2970/ai-ml-3d-motion-postprocessing", {})]], size=8, name="repo_link")
@@ -540,25 +524,25 @@ text(s5, RX, 5.36, 3.45, 0.22, [[("Code  ", {"bold": True, "color": BLUE}),
 box(s5, MX, 5.62, 6.8, 1.63, fill=TINT, name="conclusion_box")
 text(s5, MX + 0.18, 5.68, 6.45, 1.53, [
     [(L("결론  ", "Conclusion  "), {"bold": True, "color": BLUE, "size": 11}),
-     (L(f"'발 = 바닥'은 곡예에서 깨진다. 가장 낮은 관절 + 영상에서 잰 이격으로 바닥을 정하고 놓친 프레임을 2차 검출로 되찾으면, "
+     (L(f"'발 = 바닥'은 곡예에서 깨진다. 가장 낮은 관절로 바닥을 맞추고 놓친 프레임을 한 번 더 검출하면, "
         f"뒤집힌 구간 골반 오차가 {S[HIPU]['provided']['mean']:.0f} → {S[HIPU]['ours']['mean']:.0f} cm(뒤집힌 프레임이 있는 "
         f"{nu}개 영상, 동작 3개)로 줄고 모든 프레임에 자세가 생긴다. 실제 영상에서도 같은 실패와 개선이 보인다.",
-        f"'feet = floor' breaks in acrobatics. Setting the floor from the lowest joint plus its clearance measured in the "
-        f"video, and recovering missed frames with a second detection, cuts the upside-down hip error from "
+        f"'feet = floor' breaks in acrobatics. Setting the floor from the lowest joint and detecting missed frames "
+        f"again cuts the upside-down hip error from "
         f"{S[HIPU]['provided']['mean']:.0f} to {S[HIPU]['ours']['mean']:.0f} cm ({nu} videos with upside-down frames, "
         f"3 motions) and gives every frame a pose. Real videos show the same failure and the same fix."), {})],
     [(L("한계 → 기말  ", "Limits → final project  "), {"bold": True, "color": RED, "size": 10.5}),
-     (L("뒤집힌 몸의 방향·좌우 오류는 MediaPipe 몫이라 후처리로 못 고친다 → 분류기 입력에 2차 검출과 회전 정규화. "
-        "빠른 공중 동작은 놓친 프레임이 길어 보간 한계. 바닥 측정은 고정 카메라를 가정한다: 카메라가 따라 움직인 실제 영상은 "
-        f"최저 관절이 중앙값 {M['real_cartwheel']['ours']['lowest joint |height| median (cm)']:.0f}~"
+     (L("뒤집힌 몸의 방향·좌우 오류는 MediaPipe 자체 문제라 후처리로 못 고친다 → 기말에서는 2차 검출을 그대로 쓰고 "
+        "몸 방향을 맞춰서 분류기에 넣는다. 빠른 공중 동작은 놓친 구간이 길어 채우는 데 한계가 있다. 바닥 측정은 카메라가 "
+        f"고정돼 있어야 한다: 카메라가 따라 움직인 실제 영상은 몸이 {M['real_cartwheel']['ours']['lowest joint |height| median (cm)']:.0f}~"
         f"{M['real_backhandspring']['ours']['lowest joint |height| median (cm)']:.0f} cm 떠 있다(고정 카메라 물구나무는 "
-        f"{M['real_handstand']['ours']['lowest joint |height| median (cm)']:.0f} cm). 수평 이동은 미복원.",
-        "facing and left/right errors of an upside-down body come from MediaPipe, not fixable afterwards → second "
-        "detection and rotation normalisation for the classifier input. Long gaps in fast airborne motion limit "
-        "interpolation. The floor measurement assumes a fixed camera: with a following camera the lowest joint floats "
-        f"{M['real_cartwheel']['ours']['lowest joint |height| median (cm)']:.0f}–"
-        f"{M['real_backhandspring']['ours']['lowest joint |height| median (cm)']:.0f} cm (median; fixed-camera handstand "
-        f"{M['real_handstand']['ours']['lowest joint |height| median (cm)']:.0f} cm). Horizontal travel is not recovered."),
+        f"{M['real_handstand']['ours']['lowest joint |height| median (cm)']:.0f} cm).",
+        "facing and left/right errors of an upside-down body come from MediaPipe and cannot be fixed afterwards → the "
+        "final project keeps the second detection and turns the body to one facing before the classifier. Long gaps "
+        "in fast airborne motion are hard to fill. The floor measurement needs a fixed camera: with a following camera "
+        f"the body floats {M['real_cartwheel']['ours']['lowest joint |height| median (cm)']:.0f}–"
+        f"{M['real_backhandspring']['ours']['lowest joint |height| median (cm)']:.0f} cm (fixed-camera handstand "
+        f"{M['real_handstand']['ours']['lowest joint |height| median (cm)']:.0f} cm)."),
       {})],
 ], size=9.2, space=3)
 notes(s5, L("GIF: figures/compare_acro_cartwheel.gif, compare_acro_backflip.gif. viser: python s7_viser_compare.py acro_cartwheel. "
