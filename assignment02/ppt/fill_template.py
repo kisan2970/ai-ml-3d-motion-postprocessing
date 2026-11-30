@@ -186,30 +186,35 @@ text(s_title, 0.74, 4.45, 6, 0.4, ["최재석"], size=18, color=WHITE, name="aut
 clear_body(s2, "Data Acquisition & Problem Identification")
 LX, LW = 0.5, 4.5
 heading(s2, LX, 1.38, LW, "01", "Data Acquisition")
-text(s2, LX, 1.75, LW, 0.45, [[(L("기말 주제(곡예 동작 인식)의 영상", "Videos of the final project (acrobatics recognition)"),
-                               {"bold": True}),
-                              (L(": 모션캡처를 렌더링한 가상 영상(정답 3D 있음) + 실제 사람 영상(HMDB51)",
-                                 ": motion capture rendered to video (true 3D known) + real people (HMDB51)"), {})]],
-     size=10, space=0)
+# 왜 곡예 영상을 골랐는지
+text(s2, LX, 1.72, LW, 0.55, [[(L("왜 곡예인가  ", "Why acrobatics  "), {"bold": True, "color": BLUE}),
+                              (L("기말 프로젝트는 곡예 동작 분류이고 입력이 BlazePose 키포인트다. 곡예는 뒤집히고 공중에 떠서 "
+                                 "수업 방법의 '발 = 바닥' 가정이 가장 먼저 깨진다. 그래서 기말 입력을 정답과 비교해 확인하고 "
+                                 "고치는 것이 목표다.",
+                                 "the final project classifies acrobatic moves from BlazePose keypoints. Acrobatics turn "
+                                 "upside-down and leave the ground, where the provided 'feet = floor' assumption breaks first, "
+                                 "so the goal is to check and fix that input against ground truth."), {})]],
+     size=9.5, space=0)
 # 영상 썸네일 4장
 for i, (n, fr, lab) in enumerate([("acro_cartwheel", 0.56, L("옆돌기 (가상)", "Cartwheel (sim)")),
                                    ("acro_backflip", 0.64, L("백플립 (가상)", "Back flip (sim)")),
                                    ("real_cartwheel", 0.5, L("옆돌기 (실제)", "Cartwheel (real)")),
                                    ("real_handstand", 0.8, L("물구나무 (실제)", "Handstand (real)"))]):
-    picture(s2, thumb(n, fr), LX + i * 1.13, 2.22, h=1.05, name=f"thumb_{n}")
+    picture(s2, thumb(n, fr), LX + i * 1.13, 2.4, h=0.88, name=f"thumb_{n}")
     text(s2, LX + i * 1.13, 3.3, 1.1, 0.2, [lab], size=8.5, color=MUTED, space=0)
-# 평가 영상 구성, BlazePose 설정
-text(s2, LX, 3.58, LW, 0.9, [
-    [(L("평가 ", "Evaluation "), {"bold": True, "color": BLUE}),
-     (L(f"가상 {S['n']}개(동작 4종 × 카메라 0°/45°/90°) · 실제 {len(REAL)}개 · ",
-        f"{S['n']} rendered videos (4 motions × camera 0°/45°/90°) · {len(REAL)} real · "), {}),
-     (L("파라미터 선택 ", "Tuning "), {"bold": True, "color": BLUE}),
-     (L(f"다른 가상 클립 {len(T['dev'])}개(DEV)", f"{len(T['dev'])} other rendered clips (DEV)"), {})],
+# 데이터 구성, BlazePose 설정
+text(s2, LX, 3.55, LW, 0.95, [
+    [(L("데이터 ", "Data "), {"bold": True, "color": BLUE}),
+     (L(f"모션캡처를 렌더링한 가상 영상(정답 3D 있음) + 실제 사람 영상(HMDB51). 평가는 가상 {S['n']}개(동작 4종 × "
+        f"카메라 0°/45°/90°)와 실제 {len(REAL)}개, 파라미터는 다른 가상 클립 {len(T['dev'])}개(DEV)로 선택",
+        f"motion capture rendered to video (true 3D known) + real people (HMDB51). Evaluated on {S['n']} rendered "
+        f"videos (4 motions × camera 0°/45°/90°) and {len(REAL)} real ones, tuned on {len(T['dev'])} other rendered "
+        f"clips (DEV)"), {})],
     [("BlazePose ", {"bold": True, "color": BLUE}),
-     (L("참고 코드와 같은 설정 + 이미지 좌표·visibility·검출 실패 프레임 유지 + 놓친 프레임 2차 검출(그대로, 안 되면 180° 회전) "
+     (L("참고 코드 설정 + 이미지 좌표·visibility·놓친 프레임 유지, 놓친 프레임은 2차 검출(그대로, 안 되면 180°) "
         "→ s1_extract.py",
-        "reference-code settings; also keeps image coordinates, visibility and missed frames, and runs a second "
-        "detection on missed frames (as is, else rotated 180°) → s1_extract.py"), {})],
+        "reference settings, keeping image coordinates, visibility and missed frames; missed frames get a second "
+        "detection (as is, else rotated 180°) → s1_extract.py"), {})],
 ], size=9.5, space=2)
 
 heading(s2, LX, 4.55, LW, "02", "Problems found")
